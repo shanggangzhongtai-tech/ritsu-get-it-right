@@ -1,0 +1,4969 @@
+<!DOCTYPE html>
+<html lang="ja" data-accent="sapphire">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#060913" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>RITSU OS — GET IT RIGHT | 近未来・規律アプリ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='100%25' stop-color='%23818CF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23060913'/%3E%3Crect x='3' y='3' width='58' height='58' rx='15' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='30' font-weight='900' fill='%23F1F5FF'%3E%E5%BE%8B%3C/text%3E%3C/svg%3E" />
+  <style>
+/* ============================================================================
+   RITSU OS // GET IT RIGHT — Futuristic & Chic Smartphone Discipline UI
+   Deep Midnight Sapphire × Ice Cyan Prism × Frosted Glassmorphism
+   ============================================================================ */
+
+:root,
+[data-accent="sapphire"] {
+  --bg-outer: #03050c;
+  --bg-app: #060913;
+  --bg-glass: rgba(15, 22, 38, 0.72);
+  --bg-glass-2: rgba(22, 31, 52, 0.78);
+  --bg-glass-3: rgba(31, 43, 71, 0.85);
+  --bg-solid: #0d1323;
+
+  --border-subtle: rgba(148, 179, 255, 0.12);
+  --border-strong: rgba(148, 179, 255, 0.24);
+  --border-prism: rgba(56, 189, 248, 0.45);
+
+  --text-primary: #f1f5ff;
+  --text-secondary: #94a3c4;
+  --text-muted: #5a6a8a;
+
+  --pri: #38bdf8;          /* Electric Ice Cyan */
+  --pri-2: #818cf8;        /* Chic Indigo Violet */
+  --pri-dim: rgba(56, 189, 248, 0.14);
+  --pri-border: rgba(56, 189, 248, 0.36);
+  --pri-glow: rgba(56, 189, 248, 0.36);
+
+  --exec: #2dd4bf;         /* Executed Aqua-Teal */
+  --exec-dim: rgba(45, 212, 191, 0.14);
+  --exec-border: rgba(45, 212, 191, 0.38);
+  --exec-glow: rgba(45, 212, 191, 0.36);
+
+  --gold: #fbbf24;         /* Champagne Gold for Perfect / Streak */
+  --gold-bright: #fef08a;
+  --gold-dim: rgba(251, 191, 36, 0.15);
+  --gold-border: rgba(251, 191, 36, 0.42);
+  --gold-glow: rgba(251, 191, 36, 0.35);
+
+  --rose: #fb7185;
+  --rose-dim: rgba(251, 113, 133, 0.15);
+
+  --orb-a: rgba(56, 189, 248, 0.22);
+  --orb-b: rgba(129, 140, 248, 0.22);
+  --orb-c: rgba(45, 212, 191, 0.14);
+
+  --cat-none: #647499;
+  --cat-health: #2dd4bf;
+  --cat-study: #38bdf8;
+  --cat-work: #a78bfa;
+  --cat-life: #fbbf24;
+  --cat-create: #f472b6;
+
+  --heat-0: rgba(148, 179, 255, 0.06);
+  --heat-1: rgba(56, 189, 248, 0.26);
+  --heat-2: rgba(99, 102, 241, 0.62);
+  --heat-3: #2dd4bf;
+
+  --radius-sm: 11px;
+  --radius-md: 17px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+[data-accent="gold"] {
+  --bg-outer: #050507;
+  --bg-app: #09090d;
+  --bg-glass: rgba(22, 20, 26, 0.78);
+  --bg-glass-2: rgba(31, 28, 36, 0.84);
+  --bg-glass-3: rgba(42, 38, 49, 0.88);
+  --bg-solid: #141318;
+  --border-subtle: rgba(251, 191, 36, 0.13);
+  --border-strong: rgba(251, 191, 36, 0.28);
+  --border-prism: rgba(251, 191, 36, 0.5);
+  --pri: #fbbf24;
+  --pri-2: #f59e0b;
+  --pri-dim: rgba(251, 191, 36, 0.14);
+  --pri-border: rgba(251, 191, 36, 0.4);
+  --pri-glow: rgba(251, 191, 36, 0.34);
+  --exec: #fcd34d;
+  --exec-dim: rgba(252, 211, 77, 0.15);
+  --exec-border: rgba(252, 211, 77, 0.42);
+  --exec-glow: rgba(251, 191, 36, 0.38);
+  --orb-a: rgba(251, 191, 36, 0.2);
+  --orb-b: rgba(217, 119, 6, 0.16);
+  --orb-c: rgba(167, 139, 250, 0.12);
+  --heat-1: rgba(251, 191, 36, 0.25);
+  --heat-2: rgba(245, 158, 11, 0.58);
+  --heat-3: #fcd34d;
+}
+
+[data-accent="emerald"] {
+  --bg-outer: #030807;
+  --bg-app: #060e0d;
+  --bg-glass: rgba(12, 27, 25, 0.78);
+  --bg-glass-2: rgba(18, 38, 35, 0.84);
+  --bg-glass-3: rgba(25, 52, 48, 0.88);
+  --bg-solid: #0b1917;
+  --border-subtle: rgba(52, 211, 153, 0.13);
+  --border-strong: rgba(52, 211, 153, 0.28);
+  --border-prism: rgba(52, 211, 153, 0.52);
+  --pri: #34d399;
+  --pri-2: #06b6d4;
+  --pri-dim: rgba(52, 211, 153, 0.15);
+  --pri-border: rgba(52, 211, 153, 0.4);
+  --pri-glow: rgba(52, 211, 153, 0.36);
+  --exec: #34d399;
+  --exec-dim: rgba(52, 211, 153, 0.16);
+  --exec-border: rgba(52, 211, 153, 0.44);
+  --exec-glow: rgba(52, 211, 153, 0.38);
+  --orb-a: rgba(52, 211, 153, 0.22);
+  --orb-b: rgba(6, 182, 212, 0.18);
+  --orb-c: rgba(251, 191, 36, 0.12);
+  --heat-1: rgba(52, 211, 153, 0.26);
+  --heat-2: rgba(16, 185, 129, 0.62);
+  --heat-3: #34d399;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-outer);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.hidden { display: none !important; }
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  user-select: none;
+}
+
+.icon-xs { width: 14px; height: 14px; flex-shrink: 0; }
+.icon-sm { width: 17px; height: 17px; flex-shrink: 0; }
+
+/* ==================== Cosmic Futuristic Ambient Backdrop ==================== */
+body {
+  background:
+    radial-gradient(640px circle at 18% 8%, var(--orb-a), transparent 55%),
+    radial-gradient(600px circle at 84% 12%, var(--orb-b), transparent 55%),
+    radial-gradient(560px circle at 50% 95%, var(--orb-c), transparent 60%),
+    var(--bg-outer);
+}
+
+.phone-stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  position: relative;
+}
+
+/* ==================== Futuristic Brushed-Titanium Phone Shell ==================== */
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 446px;
+  min-height: 100dvh;
+  background:
+    radial-gradient(360px circle at 85% -40px, var(--orb-a), transparent 60%),
+    radial-gradient(320px circle at 10% 25%, var(--orb-b), transparent 65%),
+    linear-gradient(180deg, rgba(11, 17, 32, 0.96) 0%, var(--bg-app) 45%, #050710 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Subtle futuristic scan-dot layer inside phone */
+.app-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 179, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 50%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.phone-statusbar {
+  display: none;
+}
+
+@media (min-width: 520px) {
+  .phone-stage {
+    padding: 18px 16px;
+    align-items: center;
+  }
+
+  .app-shell {
+    min-height: 0;
+    height: min(892px, calc(100dvh - 36px));
+    border-radius: 44px;
+    border: 1.5px solid rgba(186, 214, 255, 0.24);
+    box-shadow:
+      0 42px 110px rgba(0, 0, 0, 0.9),
+      0 0 60px rgba(56, 189, 248, 0.1),
+      0 0 0 6px #0c101b,
+      0 0 0 7.5px rgba(148, 179, 255, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .phone-statusbar {
+    position: relative;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 22px 4px;
+    background: rgba(6, 9, 19, 0.78);
+    backdrop-filter: blur(20px);
+    flex-shrink: 0;
+  }
+
+  .status-time {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+    min-width: 44px;
+  }
+
+  .dynamic-island {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #020308;
+    border: 1px solid rgba(148, 179, 255, 0.14);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .island-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pri);
+    box-shadow: 0 0 8px var(--pri);
+    animation: pulseGlow 2.4s ease-in-out infinite;
+  }
+
+  .island-text {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--text-secondary);
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 800;
+    min-width: 44px;
+    justify-content: flex-end;
+  }
+
+  .battery-pill {
+    width: 20px;
+    height: 10px;
+    border-radius: 3px;
+    border: 1.3px solid rgba(241, 245, 255, 0.55);
+    padding: 1.5px;
+    display: flex;
+  }
+
+  .battery-fill {
+    width: 82%;
+    height: 100%;
+    border-radius: 1px;
+    background: linear-gradient(90deg, var(--pri), var(--exec));
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+/* ==================== Frosted Glass Header ==================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: calc(10px + var(--safe-top)) 16px 11px;
+  background: rgba(6, 9, 19, 0.72);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--pri) 0%, var(--pri-2) 100%);
+  color: #040812;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 0 20px var(--pri-glow), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  background: linear-gradient(90deg, #ffffff 0%, var(--pri) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-sub {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.streak-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  transition: all 0.18s ease;
+}
+
+.streak-chip.active {
+  background: var(--gold-dim);
+  border-color: var(--gold-border);
+  color: var(--gold);
+  box-shadow: 0 0 18px var(--gold-glow);
+}
+
+.header-icon-btn {
+  width: 33px;
+  height: 33px;
+  border-radius: 11px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  transition: all 0.16s ease;
+}
+
+.header-icon-btn:hover {
+  background: var(--bg-glass-2);
+  border-color: var(--pri-border);
+  color: var(--text-primary);
+  box-shadow: 0 0 14px var(--pri-glow);
+}
+
+/* ==================== Scrollable Main Viewport ==================== */
+.app-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 15px calc(98px + var(--safe-bottom));
+  scrollbar-width: none;
+}
+
+.app-main::-webkit-scrollbar { display: none; }
+
+.tab-view {
+  display: none;
+  animation: viewEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab-view.active { display: block; }
+
+@keyframes viewEnter {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.micro-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--pri);
+  opacity: 0.88;
+  text-transform: uppercase;
+}
+
+/* ==================== Futuristic Holographic HUD Hero Card ==================== */
+.hud-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 16px;
+  margin-bottom: 13px;
+  background:
+    radial-gradient(240px circle at 92% 10%, var(--pri-dim), transparent 60%),
+    radial-gradient(260px circle at 8% 100%, rgba(129, 140, 248, 0.16), transparent 62%),
+    linear-gradient(150deg, rgba(20, 30, 54, 0.92) 0%, rgba(10, 15, 29, 0.95) 55%, rgba(11, 21, 34, 0.94) 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.62),
+    0 0 28px rgba(56, 189, 248, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Top prism accent bar */
+.hud-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--pri), var(--pri-2), var(--exec), transparent);
+}
+
+/* Chic diagonal glass reflection */
+.hud-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(122deg, rgba(255, 255, 255, 0.07) 0%, transparent 38%);
+  pointer-events: none;
+}
+
+.hud-hero.is-perfect {
+  border-color: var(--gold-border);
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.68),
+    0 0 38px rgba(251, 191, 36, 0.22),
+    inset 0 1px 0 rgba(254, 240, 138, 0.36);
+}
+
+.hud-hero.is-perfect::before {
+  background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold), transparent);
+}
+
+.confetti-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  animation: confetti-fall 1.25s cubic-bezier(0.16, 0.85, 0.3, 1) forwards;
+}
+
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.35); }
+}
+
+.hud-top-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hero-goal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 70%;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid var(--pri-border);
+  transition: all 0.16s ease;
+}
+
+.hero-goal-pill:hover {
+  background: rgba(56, 189, 248, 0.18);
+  box-shadow: 0 0 16px var(--pri-glow);
+}
+
+.hero-goal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pri);
+  box-shadow: 0 0 10px var(--pri);
+  flex-shrink: 0;
+}
+
+.hero-goal-text {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero-goal-days {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--gold);
+  padding-left: 6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+
+.rank-chip {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.18));
+  border: 1px solid var(--pri-border);
+  color: #e0f2fe;
+  flex-shrink: 0;
+}
+
+.rank-chip.is-gold {
+  background: var(--gold-dim);
+  border-color: var(--gold-border);
+  color: var(--gold);
+  box-shadow: 0 0 16px var(--gold-glow);
+}
+
+.hero-score-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.hero-score-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-kicker {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--pri);
+  margin-bottom: 2px;
+}
+
+.hero-big-percent {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, #ffffff 10%, #bae6fd 65%, var(--pri-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(56, 189, 248, 0.25));
+}
+
+.hud-hero.is-perfect .hero-big-percent {
+  background: linear-gradient(135deg, #fef9c3 10%, #fbbf24 65%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 4px 20px var(--gold-glow));
+}
+
+.hero-big-percent small {
+  font-size: 20px;
+  font-weight: 800;
+  margin-left: 2px;
+}
+
+.hero-verdict {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Dual-Ring Orbital HUD Gauge */
+.hero-ring-wrap {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+}
+
+.hero-ring-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-ring-orbit {
+  fill: none;
+  stroke: rgba(148, 179, 255, 0.24);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 7;
+  transform-origin: 50px 50px;
+  animation: slowSpin 32s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero-ring-bg {
+  fill: none;
+  stroke: rgba(148, 179, 255, 0.12);
+  stroke-width: 7.5;
+}
+
+.hero-ring-fg {
+  fill: none;
+  stroke: url(#hud-ring-grad);
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  stroke-dasharray: 238.76;
+  stroke-dashoffset: 238.76;
+  transform: rotate(-90deg);
+  transform-origin: 50px 50px;
+  filter: drop-shadow(0 0 9px var(--pri-glow));
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hud-hero.is-perfect .hero-ring-fg {
+  stroke: url(#hud-ring-gold);
+  filter: drop-shadow(0 0 12px var(--gold-glow));
+}
+
+.hero-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 33px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.hero-ring-center small {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+/* 10-Segment Futuristic Energy Cells */
+.energy-cells {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.energy-cell {
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(148, 179, 255, 0.12);
+  transition: all 0.28s ease;
+}
+
+.energy-cell.is-lit {
+  background: linear-gradient(90deg, var(--pri), var(--exec));
+  box-shadow: 0 0 10px var(--pri-glow);
+}
+
+.hud-hero.is-perfect .energy-cell.is-lit {
+  background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+
+.hero-footer-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hero-quote {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.perfect-tag {
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+  color: var(--gold);
+  box-shadow: 0 0 14px var(--gold-glow);
+}
+
+/* ==================== Week Day Strip ==================== */
+.date-strip-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px 11px;
+  margin-bottom: 11px;
+}
+
+.date-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.date-strip-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.date-strip-label {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.day-pill {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--pri-dim);
+  border: 1px solid var(--pri-border);
+  color: var(--pri);
+}
+
+.day-pill.is-past {
+  background: var(--bg-glass-2);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.day-pill.is-future {
+  background: var(--gold-dim);
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
+.date-strip-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.jump-today-chip {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--pri), var(--pri-2));
+  color: #040812;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+
+.mini-arrow-btn {
+  width: 27px;
+  height: 27px;
+  border-radius: 9px;
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  transition: all 0.14s ease;
+}
+
+.mini-arrow-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--pri-border);
+}
+
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.wk-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 2px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+
+.wk-btn:hover {
+  background: var(--bg-glass-2);
+}
+
+.wk-btn.is-selected {
+  background: linear-gradient(145deg, var(--pri) 0%, var(--pri-2) 100%);
+  color: #040812;
+  box-shadow: 0 6px 18px var(--pri-glow);
+}
+
+.wk-btn.is-today:not(.is-selected) {
+  border-color: var(--pri-border);
+}
+
+.wk-dow {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.wk-btn.is-selected .wk-dow {
+  color: rgba(4, 8, 18, 0.72);
+}
+
+.wk-num { font-size: 13px; font-weight: 800; }
+
+.wk-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.wk-btn.lvl-1 .wk-dot { background: var(--pri); opacity: 0.6; }
+.wk-btn.lvl-2 .wk-dot { background: var(--exec); }
+.wk-btn.lvl-3 .wk-dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.wk-btn.is-selected.lvl-3 .wk-dot { background: #040812; box-shadow: none; }
+
+/* ==================== Free Slot Count Bar ==================== */
+.slot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px;
+  margin-bottom: 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+}
+
+.slot-bar-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.slot-bar-kicker {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--pri);
+}
+
+.slot-bar-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slot-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.slot-presets {
+  display: flex;
+  gap: 3px;
+}
+
+.slot-chip {
+  width: 27px;
+  height: 29px;
+  border-radius: 9px;
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 800;
+  transition: all 0.15s ease;
+}
+
+.slot-chip.active {
+  background: linear-gradient(135deg, var(--pri), var(--pri-2));
+  color: #040812;
+  border-color: transparent;
+  box-shadow: 0 0 12px var(--pri-glow);
+}
+
+.slot-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 29px;
+  border-radius: 9px;
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.slot-step-btn {
+  width: 27px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.slot-step-btn:hover:not(:disabled) {
+  background: var(--pri-dim);
+  color: var(--pri);
+}
+
+.slot-step-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+.slot-step-input {
+  width: 34px;
+  height: 100%;
+  border: none;
+  border-left: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  background: transparent;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.slot-step-input::-webkit-outer-spin-button,
+.slot-step-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Starter Card */
+.starter-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  margin-bottom: 11px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(125deg, var(--pri-dim), rgba(15, 22, 38, 0.92));
+  border: 1px solid var(--pri-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.starter-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.starter-copy strong { font-size: 12.5px; color: var(--text-primary); }
+.starter-copy span { font-size: 11px; color: var(--text-secondary); }
+
+/* ==================== Futuristic Frosted Mission Tiles ==================== */
+.mission-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mission-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 11px 13px 15px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(21, 30, 50, 0.85) 0%, rgba(12, 18, 32, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.mission-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--strip-color, var(--pri));
+  box-shadow: 0 0 10px var(--strip-color, var(--pri));
+  opacity: 0.78;
+  transition: all 0.2s ease;
+}
+
+.mission-card[data-cat="health"] { --strip-color: var(--cat-health); }
+.mission-card[data-cat="study"] { --strip-color: var(--cat-study); }
+.mission-card[data-cat="work"] { --strip-color: var(--cat-work); }
+.mission-card[data-cat="life"] { --strip-color: var(--cat-life); }
+.mission-card[data-cat="create"] { --strip-color: var(--cat-create); }
+
+.mission-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.mission-card:active { transform: scale(0.988); }
+
+.mission-card.is-completed {
+  background: linear-gradient(135deg, var(--exec-dim) 0%, rgba(12, 20, 34, 0.92) 72%);
+  border-color: var(--exec-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36), 0 0 18px rgba(45, 212, 191, 0.12);
+}
+
+.mission-card.is-completed::before {
+  top: 0;
+  bottom: 0;
+  background: var(--exec);
+  box-shadow: 0 0 14px var(--exec);
+  opacity: 1;
+}
+
+.mission-card.just-checked {
+  animation: pulseCheck 0.5s ease;
+}
+
+@keyframes pulseCheck {
+  0% { box-shadow: 0 0 0 0 var(--exec-glow); }
+  50% { box-shadow: 0 0 28px 3px var(--exec-glow); }
+  100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36); }
+}
+
+.mission-card.is-empty {
+  background: rgba(14, 21, 36, 0.5);
+  border: 1px dashed rgba(148, 179, 255, 0.22);
+  box-shadow: none;
+}
+
+.mission-card.is-empty::before { display: none; }
+
+.mission-card.is-empty:hover {
+  background: var(--bg-glass);
+  border-color: var(--pri-border);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.1);
+}
+
+.mission-tap-zone {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.mission-check {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  border: 2px solid rgba(148, 179, 255, 0.35);
+  background: rgba(56, 189, 248, 0.06);
+  color: #041017;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mission-check svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mission-card.is-completed .mission-check {
+  background: linear-gradient(135deg, var(--pri), var(--exec));
+  border-color: transparent;
+  box-shadow: 0 0 18px var(--exec-glow);
+}
+
+.mission-card.is-completed .mission-check svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slot-plus-ring {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  border: 1.5px solid var(--pri-border);
+  background: var(--pri-dim);
+  color: var(--pri);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.mission-body { flex: 1; min-width: 0; }
+
+.mission-top-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.mission-num {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--pri);
+  letter-spacing: 0.08em;
+}
+
+.mission-card.is-completed .mission-num { color: var(--exec); }
+
+.mission-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.32;
+  word-break: break-word;
+}
+
+.mission-card.is-completed .mission-title {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+  text-decoration-color: var(--exec);
+  text-decoration-thickness: 1.8px;
+}
+
+.mission-empty-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.mission-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  flex-wrap: wrap;
+}
+
+.mission-note-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.mission-tag {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1.5px 7px;
+  border-radius: 6px;
+  background: rgba(148, 179, 255, 0.1);
+  color: var(--text-secondary);
+}
+
+.mission-tag.is-once {
+  background: var(--gold-dim);
+  color: var(--gold);
+}
+
+.mission-right-btns {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.mission-mini-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  transition: all 0.15s ease;
+}
+
+.mission-mini-btn:hover {
+  background: var(--pri-dim);
+  color: var(--pri);
+}
+
+/* Quick Add Strip */
+.mission-actions-row {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.action-tile-btn {
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.16s ease;
+}
+
+.action-tile-btn:hover {
+  border-color: var(--pri-border);
+  color: var(--text-primary);
+}
+
+.action-tile-btn.primary {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.14));
+  border-color: var(--pri-border);
+  color: #e0f2fe;
+}
+
+.action-tile-btn.primary:hover {
+  box-shadow: 0 0 18px var(--pri-glow);
+}
+
+/* Debrief Card */
+.debrief-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px 15px;
+}
+
+.debrief-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.card-h3 { margin: 2px 0 0; font-size: 14px; font-weight: 800; }
+.card-sub { font-size: 11px; color: var(--text-muted); }
+
+.save-badge {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-2);
+  color: var(--text-muted);
+}
+
+.save-badge.saved {
+  background: var(--exec-dim);
+  color: var(--exec);
+}
+
+.rating-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.rating-btn {
+  padding: 8px 6px;
+  border-radius: 11px;
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.rating-btn.active {
+  background: linear-gradient(135deg, var(--pri), var(--pri-2));
+  color: #040812;
+  border-color: transparent;
+  box-shadow: 0 4px 14px var(--pri-glow);
+}
+
+.debrief-input {
+  width: 100%;
+  resize: none;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(6, 10, 20, 0.55);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.55;
+  outline: none;
+}
+
+.debrief-input:focus {
+  border-color: var(--pri-border);
+  box-shadow: 0 0 0 3px var(--pri-dim);
+}
+
+/* ==================== TAB 2: FOCUS ==================== */
+.tab-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tab-title {
+  margin: 2px 0 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.live-status-pill {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.live-status-pill.is-live {
+  background: var(--exec-dim);
+  border-color: var(--exec-border);
+  color: var(--exec);
+  box-shadow: 0 0 16px var(--exec-glow);
+}
+
+.focus-target-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.focus-select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--bg-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 700;
+  outline: none;
+}
+
+.focus-dial-card {
+  background:
+    radial-gradient(240px circle at 50% 35%, var(--pri-dim), transparent 65%),
+    linear-gradient(155deg, rgba(19, 28, 50, 0.92) 0%, rgba(9, 14, 27, 0.96) 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 22px 18px;
+  text-align: center;
+  margin-bottom: 12px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.56);
+}
+
+.focus-dial-card.is-running {
+  border-color: var(--exec-border);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6), 0 0 36px rgba(45, 212, 191, 0.16);
+}
+
+.focus-dial-wrap {
+  position: relative;
+  width: 214px;
+  height: 214px;
+  margin: 0 auto 18px;
+}
+
+.focus-dial-svg { width: 100%; height: 100%; }
+
+.focus-dial-halo {
+  fill: none;
+  stroke: rgba(148, 179, 255, 0.22);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 7;
+  transform-origin: 110px 110px;
+  animation: slowSpin 38s linear infinite;
+}
+
+.focus-dial-track {
+  fill: none;
+  stroke: rgba(148, 179, 255, 0.1);
+  stroke-width: 10;
+}
+
+.focus-dial-progress {
+  fill: none;
+  stroke: url(#hud-ring-grad);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 540.35;
+  stroke-dashoffset: 0;
+  transform: rotate(-90deg);
+  transform-origin: 110px 110px;
+  filter: drop-shadow(0 0 12px var(--pri-glow));
+  transition: stroke-dashoffset 0.35s linear;
+}
+
+.focus-dial-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.focus-dial-kicker {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--pri);
+  margin-bottom: 4px;
+}
+
+.focus-clock {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(180deg, #ffffff 20%, #bae6fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.focus-preset-row {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.preset-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.preset-pill.active {
+  background: linear-gradient(135deg, var(--pri), var(--pri-2));
+  color: #040812;
+  border-color: transparent;
+  box-shadow: 0 4px 14px var(--pri-glow);
+}
+
+.focus-btn-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 8px;
+}
+
+.focus-code-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.focus-code-text {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ==================== TAB 3: GOALS ==================== */
+.goals-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goal-card-mobile {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, rgba(20, 30, 52, 0.9) 0%, rgba(11, 16, 30, 0.94) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px 17px;
+}
+
+.goal-card-mobile.is-active {
+  border-color: var(--pri-border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(56, 189, 248, 0.1);
+}
+
+.goal-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.goal-status-badge {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-3);
+  color: var(--text-secondary);
+}
+
+.goal-card-mobile.is-active .goal-status-badge {
+  background: linear-gradient(135deg, var(--pri), var(--pri-2));
+  color: #040812;
+}
+
+.goal-days-badge { font-size: 11px; font-weight: 800; color: var(--gold); }
+.goal-card-title { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.35; }
+.goal-card-why { margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary); }
+
+.goal-prog-bar { margin-top: 12px; }
+.goal-prog-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-bottom: 5px; }
+.goal-prog-track { height: 5px; border-radius: var(--radius-pill); background: rgba(148, 179, 255, 0.12); overflow: hidden; }
+.goal-prog-fill { height: 100%; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--pri), var(--exec)); box-shadow: 0 0 10px var(--pri-glow); }
+
+.goal-ms-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ms-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-subtle);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.ms-chip.done {
+  background: var(--exec-dim);
+  border-color: var(--exec-border);
+  color: var(--exec);
+  text-decoration: line-through;
+}
+
+.goal-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ==================== TAB 4: LOG ==================== */
+.rank-card {
+  background: linear-gradient(150deg, rgba(20, 30, 54, 0.92) 0%, rgba(11, 16, 30, 0.95) 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.rank-card-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rank-big-name { font-size: 17px; font-weight: 900; margin-top: 2px; }
+.rank-next-tag { font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+.rank-bar-track { height: 6px; border-radius: var(--radius-pill); background: rgba(148, 179, 255, 0.12); overflow: hidden; margin-bottom: 14px; }
+.rank-bar-fill { height: 100%; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--pri), var(--gold)); box-shadow: 0 0 12px var(--pri-glow); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+.kpi-box {
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+}
+
+.kpi-box.is-gold {
+  background: linear-gradient(145deg, var(--gold-dim), rgba(255, 255, 255, 0.03));
+  border-color: var(--gold-border);
+}
+
+.kpi-label { display: block; font-size: 10.5px; font-weight: 700; color: var(--text-secondary); }
+.kpi-val { font-size: 22px; font-weight: 900; }
+.kpi-box.is-gold .kpi-val { color: var(--gold); }
+.kpi-val small { font-size: 11px; color: var(--text-secondary); margin-left: 2px; }
+
+.surface-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.surface-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.cal-nav { display: flex; align-items: center; gap: 6px; }
+.cal-month-label { font-size: 13px; font-weight: 800; min-width: 78px; text-align: center; }
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.wk-sun { color: var(--rose); }
+.wk-sat { color: var(--pri); }
+
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+
+.cal-cell {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background: var(--heat-0);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.cal-cell.is-blank { background: transparent; cursor: default; }
+.cal-cell.level-1 { background: var(--heat-1); color: var(--text-primary); }
+.cal-cell.level-2 { background: var(--heat-2); color: #ffffff; }
+.cal-cell.level-3 { background: var(--heat-3); color: #041016; font-weight: 900; box-shadow: 0 0 12px var(--exec-glow); }
+.cal-cell.level-3::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+}
+.cal-cell.is-today { border-color: var(--gold); }
+.cal-cell.is-selected { border-color: #ffffff; box-shadow: 0 0 0 1.5px #ffffff; }
+.cal-cell.is-future { opacity: 0.3; }
+
+.calendar-legend {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.calendar-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.leg-dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+.leg-dot.l0 { background: var(--heat-0); border: 1px solid var(--border-subtle); }
+.leg-dot.l1 { background: var(--heat-1); }
+.leg-dot.l2 { background: var(--heat-2); }
+.leg-dot.l3 { background: var(--heat-3); }
+
+.matrix-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pri);
+  background: var(--pri-dim);
+  border: 1px solid var(--pri-border);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+}
+
+.heat-cell { aspect-ratio: 1; border-radius: 4px; background: var(--heat-0); }
+.heat-cell.level-1 { background: var(--heat-1); }
+.heat-cell.level-2 { background: var(--heat-2); }
+.heat-cell.level-3 { background: var(--heat-3); box-shadow: 0 0 8px var(--exec-glow); }
+.heat-cell.is-selected { outline: 1.5px solid var(--gold); }
+
+/* ==================== Floating Glass Pill Dock ==================== */
+.bottom-dock-wrap {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: calc(12px + var(--safe-bottom));
+  z-index: 30;
+  pointer-events: none;
+}
+
+.bottom-nav {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto 1fr 1fr;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 24px;
+  background: rgba(11, 17, 32, 0.84);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 2px;
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.nav-tab.active {
+  color: var(--pri);
+}
+
+.nav-tab.active .nav-icon {
+  filter: drop-shadow(0 0 8px var(--pri-glow));
+}
+
+.nav-icon { width: 19px; height: 19px; }
+
+.nav-fab {
+  width: 46px;
+  height: 46px;
+  margin: -14px 8px 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--pri) 0%, var(--pri-2) 100%);
+  color: #040812;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 26px var(--pri-glow), 0 6px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nav-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px var(--pri-glow), 0 8px 20px rgba(0, 0, 0, 0.65);
+}
+
+.nav-fab:active { transform: scale(0.93); }
+.nav-fab svg { width: 22px; height: 22px; }
+
+/* ==================== Futuristic Chic Buttons ==================== */
+.btn-prism {
+  padding: 13px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--pri) 0%, var(--pri-2) 100%);
+  color: #040812;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  box-shadow: 0 8px 24px var(--pri-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-prism-sm {
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--pri) 0%, var(--pri-2) 100%);
+  color: #040812;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  box-shadow: 0 6px 18px var(--pri-glow);
+}
+
+.btn-prism-xs {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--pri) 0%, var(--pri-2) 100%);
+  color: #040812;
+  font-size: 11.5px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.btn-dark-outline {
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.btn-dark-outline-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.btn-dark-xs {
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.btn-dark-xs:hover { color: var(--text-primary); border-color: var(--pri-border); }
+
+.btn-danger-xs {
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--rose);
+  background: var(--rose-dim);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ==================== Slide-Up Glass Bottom Sheets ==================== */
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: rgba(2, 5, 14, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet-panel {
+  width: 100%;
+  max-height: 86%;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #131c33 0%, #0b1020 100%);
+  border-top: 1px solid var(--border-strong);
+  border-radius: 28px 28px 0 0;
+  padding: 10px 18px calc(22px + var(--safe-bottom));
+  box-shadow: 0 -22px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  animation: sheetRise 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sheetRise {
+  from { transform: translateY(36px); opacity: 0.4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 179, 255, 0.3);
+  margin: 0 auto 14px;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.sheet-title { margin: 2px 0 0; font-size: 17px; font-weight: 800; }
+
+.sheet-form { display: flex; flex-direction: column; gap: 13px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+
+.field input[type="text"],
+.field input[type="date"] {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: rgba(6, 10, 20, 0.65);
+  color: var(--text-primary);
+  font-size: 14.5px;
+  font-weight: 600;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: var(--pri);
+  box-shadow: 0 0 0 3px var(--pri-dim);
+}
+
+.field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.cat-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.cat-pill.active {
+  background: linear-gradient(135deg, var(--pri), var(--pri-2));
+  color: #040812;
+  border-color: transparent;
+}
+
+.cdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--cat-none); }
+.cdot[data-cat="health"] { background: var(--cat-health); }
+.cdot[data-cat="study"] { background: var(--cat-study); }
+.cdot[data-cat="work"] { background: var(--cat-work); }
+.cdot[data-cat="life"] { background: var(--cat-life); }
+.cdot[data-cat="create"] { background: var(--cat-create); }
+
+.scope-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+.scope-opt {
+  padding: 9px;
+  border-radius: 11px;
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.scope-opt.active {
+  background: linear-gradient(135deg, var(--pri), var(--pri-2));
+  color: #040812;
+  border-color: transparent;
+}
+
+.sheet-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.order-label { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+.order-btns { display: flex; gap: 6px; }
+
+.milestone-editor-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+.milestone-editor-row { display: flex; align-items: center; gap: 6px; }
+.milestone-editor-row input { flex: 1; }
+
+.sheet-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.sheet-footer-right { display: flex; align-items: center; gap: 7px; margin-left: auto; }
+
+.settings-list { display: flex; flex-direction: column; gap: 12px; }
+
+.settings-box {
+  padding: 14px;
+  border-radius: 15px;
+  background: var(--bg-glass-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.settings-box h4 { margin: 0 0 4px; font-size: 13.5px; font-weight: 800; }
+.settings-box p { margin: 0 0 11px; font-size: 12px; color: var(--text-secondary); }
+.settings-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.file-label { cursor: pointer; }
+
+.accent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.accent-choice {
+  padding: 9px 6px;
+  border-radius: 11px;
+  background: rgba(6, 10, 20, 0.55);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.accent-choice.active {
+  border-color: var(--pri);
+  color: var(--text-primary);
+  box-shadow: 0 0 14px var(--pri-glow);
+}
+
+.accent-swatch {
+  width: 24px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.accent-swatch.sw-sapphire { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+.accent-swatch.sw-gold { background: linear-gradient(90deg, #fde047, #f59e0b); }
+.accent-swatch.sw-emerald { background: linear-gradient(90deg, #34d399, #06b6d4); }
+
+/* ==================== In-Frame Toast ==================== */
+.toast {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: calc(86px + var(--safe-bottom));
+  z-index: 80;
+  background: rgba(13, 20, 38, 0.96);
+  border: 1px solid var(--pri-border);
+  color: var(--text-primary);
+  padding: 11px 14px;
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72), 0 0 20px var(--pri-glow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.toast-action {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--pri), var(--pri-2));
+  color: #040812;
+  font-size: 11.5px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+  </style>
+</head>
+<body>
+  <div class="phone-stage">
+    <div class="app-shell" id="app-shell">
+      <!-- Live Futuristic Smartphone Status Bar & Dynamic Island -->
+      <div class="phone-statusbar" aria-hidden="true">
+        <span class="status-time num" id="status-time">21:48</span>
+        <div class="dynamic-island">
+          <span class="island-dot"></span>
+          <span class="island-text" id="island-text">RITSU // ACTIVE</span>
+        </div>
+        <div class="status-icons">
+          <span>5G</span>
+          <span class="battery-pill"><span class="battery-fill"></span></span>
+        </div>
+      </div>
+
+      <!-- Sticky Frosted Header -->
+      <header class="app-header">
+        <div class="header-row">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">律</span>
+            <div class="brand-meta">
+              <span class="brand-name">RITSU</span>
+              <span class="brand-sub">GET IT RIGHT // OS</span>
+            </div>
+          </div>
+
+          <div class="header-right">
+            <button type="button" class="streak-chip" id="header-streak-pill" title="連続完全達成日数">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.7 2.2c.4 3.4 3.6 5.4 3.6 9.8a5.6 5.6 0 1 1-11.2 0c0-2.6 1.4-4.9 3.2-6.5-.2 1.9.8 3.2 2.1 3.4-.5-2.7.7-5.1 2.3-6.7z"/>
+              </svg>
+              <span class="num" id="header-streak-text">0</span>
+            </button>
+
+            <button type="button" class="header-icon-btn" id="sound-toggle-btn" title="サウンド ON / OFF" aria-label="サウンド切替">
+              <svg class="icon-sm icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              </svg>
+              <svg class="icon-sm icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+            </button>
+
+            <button type="button" class="header-icon-btn" id="settings-open-btn" title="テーマ・バックアップ設定" aria-label="設定">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Viewport -->
+      <main class="app-main" id="app-main">
+        <!-- ==================== TAB 1: TODAY ==================== -->
+        <section class="tab-view active" id="view-today" data-tab-view="today">
+          <!-- Futuristic Holographic HUD Hero -->
+          <div class="hud-hero" id="hero-black-card">
+            <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+            <div class="hud-top-row">
+              <button type="button" class="hero-goal-pill" id="hero-goal-trigger" title="目標を設定・編集">
+                <span class="hero-goal-dot"></span>
+                <span class="hero-goal-text" id="hero-goal-text">目標をセットする</span>
+                <span class="hero-goal-days hidden num" id="hero-goal-days"></span>
+              </button>
+              <span class="rank-chip" id="header-rank-pill">LV.1 始動</span>
+            </div>
+
+            <div class="hero-score-row">
+              <div class="hero-score-left">
+                <span class="hero-kicker" id="hero-kicker">DAILY EXECUTION HUD</span>
+                <div class="hero-big-percent num" id="hero-percent-text">0<small>%</small></div>
+                <p class="hero-verdict" id="hero-verdict">言い訳を捨て、1つ目から制覇せよ。</p>
+              </div>
+
+              <div class="hero-ring-wrap">
+                <svg class="hero-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="hud-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#38BDF8"/>
+                      <stop offset="55%" stop-color="#818CF8"/>
+                      <stop offset="100%" stop-color="#2DD4BF"/>
+                    </linearGradient>
+                    <linearGradient id="hud-ring-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FEF08A"/>
+                      <stop offset="100%" stop-color="#F59E0B"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="hero-ring-orbit" cx="50" cy="50" r="46"/>
+                  <circle class="hero-ring-bg" cx="50" cy="50" r="38"/>
+                  <circle class="hero-ring-fg" id="hero-ring-fg" cx="50" cy="50" r="38"/>
+                </svg>
+                <div class="hero-ring-center num">
+                  <span id="hero-fraction-done">0</span>
+                  <small id="hero-fraction-total">/ 0</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10-Cell Segmented Energy Bar -->
+            <div class="energy-cells" id="energy-cells" aria-hidden="true">
+              <span class="energy-cell"></span><span class="energy-cell"></span>
+              <span class="energy-cell"></span><span class="energy-cell"></span>
+              <span class="energy-cell"></span><span class="energy-cell"></span>
+              <span class="energy-cell"></span><span class="energy-cell"></span>
+              <span class="energy-cell"></span><span class="energy-cell"></span>
+            </div>
+
+            <div class="hero-footer-row">
+              <span class="hero-quote" id="hero-quote">PRECISION. DISCIPLINE. EVOLUTION.</span>
+              <span class="perfect-tag hidden" id="perfect-badge">PERFECT DAY</span>
+            </div>
+          </div>
+
+          <!-- Week Day Strip -->
+          <div class="date-strip-card">
+            <div class="date-strip-head">
+              <button type="button" class="mini-arrow-btn" id="prev-day-btn" aria-label="前日">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <div class="date-strip-title-wrap">
+                <span class="date-strip-label num" id="selected-date-heading">12月29日 (火)</span>
+                <span class="day-pill" id="day-state-badge">TODAY</span>
+              </div>
+              <div class="date-strip-right">
+                <button type="button" class="jump-today-chip hidden" id="jump-today-btn">今日</button>
+                <button type="button" class="mini-arrow-btn" id="next-day-btn" aria-label="翌日">
+                  <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="week-strip" id="week-strip"></div>
+          </div>
+
+          <!-- Free Slot Count Control -->
+          <div class="slot-bar">
+            <div class="slot-bar-left">
+              <span class="slot-bar-kicker">DISCIPLINE SLOTS</span>
+              <span class="slot-bar-title" id="count-control-sub">毎日の規律 3項目</span>
+            </div>
+
+            <div class="slot-bar-controls">
+              <div class="slot-presets">
+                <button type="button" class="slot-chip" data-preset-count="3">3</button>
+                <button type="button" class="slot-chip" data-preset-count="5">5</button>
+                <button type="button" class="slot-chip" data-preset-count="7">7</button>
+              </div>
+              <div class="slot-stepper">
+                <button type="button" class="slot-step-btn" id="count-dec-btn" aria-label="減らす">−</button>
+                <input
+                  type="number"
+                  id="item-count-input"
+                  class="slot-step-input num"
+                  min="1"
+                  max="50"
+                  value="3"
+                  aria-label="項目数"
+                />
+                <button type="button" class="slot-step-btn" id="count-inc-btn" aria-label="増やす">＋</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Starter Prompt -->
+          <div class="starter-card hidden" id="starter-banner">
+            <div class="starter-copy">
+              <strong>今日の規律をロックインしよう</strong>
+              <span>各スロットをタップして自由に記入。個数も上でいつでも変えられます。</span>
+            </div>
+            <button type="button" class="btn-prism-xs" id="fill-sample-btn">SGIR例を入れる</button>
+          </div>
+
+          <!-- Frosted Mission Cards -->
+          <ul class="mission-list" id="discipline-list" aria-label="毎日の規律一覧"></ul>
+
+          <!-- Quick Add Actions -->
+          <div class="mission-actions-row">
+            <button type="button" class="action-tile-btn primary" id="add-daily-item-btn">
+              <span>＋ 毎日の規律を追加</span>
+            </button>
+            <button type="button" class="action-tile-btn" id="add-today-only-btn">
+              <span>＋ 今日だけ追加</span>
+            </button>
+          </div>
+
+          <!-- Daily Debrief Card -->
+          <div class="debrief-card">
+            <div class="debrief-top">
+              <div>
+                <span class="micro-label">DAILY DEBRIEF</span>
+                <h3 class="card-h3">今日の自己評価・一言</h3>
+              </div>
+              <span class="save-badge" id="reflection-save-status">AUTO</span>
+            </div>
+            <div class="rating-seg" role="radiogroup" aria-label="規律評価">
+              <button type="button" class="rating-btn" data-rating="great">◎ 完遂</button>
+              <button type="button" class="rating-btn" data-rating="good">○ 前進</button>
+              <button type="button" class="rating-btn" data-rating="retry">△ 反省</button>
+            </div>
+            <textarea
+              id="reflection-note"
+              class="debrief-input"
+              rows="2"
+              placeholder="今日の勝因、甘えが出た瞬間、明日への宣言..."
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: FOCUS ==================== -->
+        <section class="tab-view" id="view-focus" data-tab-view="focus">
+          <div class="tab-head">
+            <div>
+              <span class="micro-label">DEEP WORK PROTOCOL</span>
+              <h2 class="tab-title">集中スプリント</h2>
+            </div>
+            <span class="live-status-pill" id="timer-status-pill">STANDBY</span>
+          </div>
+
+          <div class="focus-target-card">
+            <span class="micro-label">LOCKED MISSION</span>
+            <select id="focus-mission-select" class="focus-select" aria-label="集中する項目を選択"></select>
+          </div>
+
+          <div class="focus-dial-card" id="timer-card">
+            <div class="focus-dial-wrap">
+              <svg class="focus-dial-svg" viewBox="0 0 220 220" aria-hidden="true">
+                <circle class="focus-dial-halo" cx="110" cy="110" r="98"/>
+                <circle class="focus-dial-track" cx="110" cy="110" r="86"/>
+                <circle class="focus-dial-progress" id="timer-ring-fg" cx="110" cy="110" r="86"/>
+              </svg>
+              <div class="focus-dial-center">
+                <span class="focus-dial-kicker" id="timer-status-text">NO DISTRACTIONS</span>
+                <div class="focus-clock num" id="timer-clock">25:00</div>
+              </div>
+            </div>
+
+            <div class="focus-preset-row">
+              <button type="button" class="preset-pill" data-timer-min="15">15m</button>
+              <button type="button" class="preset-pill active" data-timer-min="25">25m</button>
+              <button type="button" class="preset-pill" data-timer-min="50">50m</button>
+              <button type="button" class="preset-pill" data-timer-min="60">60m</button>
+            </div>
+
+            <div class="focus-btn-row">
+              <button type="button" class="btn-prism" id="timer-start-btn">START SPRINT</button>
+              <button type="button" class="btn-dark-outline" id="timer-reset-btn">RESET</button>
+            </div>
+          </div>
+
+          <div class="focus-code-card">
+            <span class="micro-label">IRON CODE</span>
+            <p class="focus-code-text">通知を断ち、視線を一点に絞れ。タイマーがゼロになるまで、選んだ1項目だけを完遂せよ。</p>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: GOALS ==================== -->
+        <section class="tab-view" id="view-goals" data-tab-view="goals">
+          <div class="tab-head">
+            <div>
+              <span class="micro-label">NORTH STAR</span>
+              <h2 class="tab-title">達成する目標</h2>
+            </div>
+            <button type="button" class="btn-prism-xs" id="add-goal-btn">＋ 新規目標</button>
+          </div>
+          <div class="goals-stack" id="goals-stack"></div>
+        </section>
+
+        <!-- ==================== TAB 4: LOG ==================== -->
+        <section class="tab-view" id="view-log" data-tab-view="log">
+          <div class="tab-head">
+            <div>
+              <span class="micro-label">TRACK RECORD</span>
+              <h2 class="tab-title">規律の軌跡</h2>
+            </div>
+            <span class="rank-chip" id="log-rank-chip">LV.1 始動</span>
+          </div>
+
+          <div class="rank-card">
+            <div class="rank-card-top">
+              <div>
+                <span class="micro-label">DISCIPLINE RANK</span>
+                <div class="rank-big-name" id="rank-name">LV.1 始動 INITIATE</div>
+              </div>
+              <span class="rank-next-tag num" id="rank-next-label">次まで 3日</span>
+            </div>
+            <div class="rank-bar-track">
+              <div class="rank-bar-fill" id="rank-bar-fill" style="width: 0%"></div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box is-gold">
+                <span class="kpi-label">連続完全達成</span>
+                <strong class="kpi-val num" id="stat-current-streak">0<small>日</small></strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">最長連続</span>
+                <strong class="kpi-val num" id="stat-best-streak">0<small>日</small></strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">今月達成率</span>
+                <strong class="kpi-val num" id="stat-month-rate">0<small>%</small></strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">累計完全達成</span>
+                <strong class="kpi-val num" id="stat-perfect-total">0<small>日</small></strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="surface-head">
+              <h3 class="card-h3">月間カレンダー</h3>
+              <div class="cal-nav">
+                <button type="button" class="mini-arrow-btn" id="cal-prev-month-btn" aria-label="前月">
+                  <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <span class="cal-month-label num" id="calendar-month-label">2026年 12月</span>
+                <button type="button" class="mini-arrow-btn" id="cal-next-month-btn" aria-label="翌月">
+                  <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span class="wk-sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="wk-sat">土</span>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+            <div class="calendar-legend">
+              <span><i class="leg-dot l0"></i>未着手</span>
+              <span><i class="leg-dot l1"></i>着手</span>
+              <span><i class="leg-dot l2"></i>50%+</span>
+              <span><i class="leg-dot l3"></i>完全達成</span>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="surface-head">
+              <div>
+                <h3 class="card-h3">12週間マトリクス</h3>
+                <span class="card-sub">タップでその日の記録を表示</span>
+              </div>
+              <span class="matrix-badge num" id="heatmap-summary">0日実践</span>
+            </div>
+            <div class="heatmap-grid" id="heatmap-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Floating Glass Pill Dock -->
+      <div class="bottom-dock-wrap">
+        <nav class="bottom-nav" aria-label="メインナビゲーション">
+          <button type="button" class="nav-tab active" data-nav-tab="today">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+            <span>TODAY</span>
+          </button>
+
+          <button type="button" class="nav-tab" data-nav-tab="focus">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15.5 14"/>
+            </svg>
+            <span>FOCUS</span>
+          </button>
+
+          <button type="button" class="nav-fab" id="fab-add-btn" aria-label="新しい規律を追加" title="新しい規律を追加">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+
+          <button type="button" class="nav-tab" data-nav-tab="goals">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="5"/>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+            </svg>
+            <span>GOALS</span>
+          </button>
+
+          <button type="button" class="nav-tab" data-nav-tab="log">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>LOG</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- ==================== BOTTOM SHEET: ITEM EDITOR ==================== -->
+      <div class="sheet-backdrop hidden" id="item-sheet" role="dialog" aria-modal="true" aria-labelledby="item-sheet-title">
+        <div class="sheet-panel">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <div>
+              <span class="micro-label" id="item-sheet-kicker">DISCIPLINE SLOT</span>
+              <h3 class="sheet-title" id="item-sheet-title">規律を設定する</h3>
+            </div>
+            <button type="button" class="header-icon-btn" id="item-sheet-close" aria-label="閉じる">✕</button>
+          </div>
+
+          <form id="item-sheet-form" class="sheet-form">
+            <div class="field">
+              <label for="sheet-item-title">やるべきこと（自由記述）</label>
+              <input
+                type="text"
+                id="sheet-item-title"
+                maxlength="120"
+                placeholder="例：朝6時起床・筋トレ45分・英語30分"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field">
+              <label for="sheet-item-note">ルール・時間・目安（任意）</label>
+              <input
+                type="text"
+                id="sheet-item-note"
+                maxlength="80"
+                placeholder="例：朝7時まで / 30分 / 毎日欠かさず"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field">
+              <label>カテゴリ</label>
+              <div class="cat-picker" id="sheet-cat-picker">
+                <button type="button" class="cat-pill" data-cat-opt="none"><i class="cdot" data-cat="none"></i>標準</button>
+                <button type="button" class="cat-pill" data-cat-opt="health"><i class="cdot" data-cat="health"></i>鍛錬・運動</button>
+                <button type="button" class="cat-pill" data-cat-opt="study"><i class="cdot" data-cat="study"></i>学習・読書</button>
+                <button type="button" class="cat-pill" data-cat-opt="work"><i class="cdot" data-cat="work"></i>仕事・成果</button>
+                <button type="button" class="cat-pill" data-cat-opt="life"><i class="cdot" data-cat="life"></i>生活・早起</button>
+                <button type="button" class="cat-pill" data-cat-opt="create"><i class="cdot" data-cat="create"></i>発信・創作</button>
+              </div>
+            </div>
+
+            <div class="field" id="sheet-scope-field">
+              <label>適用ルール</label>
+              <div class="scope-seg">
+                <button type="button" class="scope-opt active" data-scope-opt="daily">毎日やる規律</button>
+                <button type="button" class="scope-opt" data-scope-opt="once">この日だけ</button>
+              </div>
+            </div>
+
+            <div class="sheet-order-row" id="sheet-order-row">
+              <span class="order-label">並び順</span>
+              <div class="order-btns">
+                <button type="button" class="btn-dark-xs" id="sheet-move-up-btn">↑ 上へ</button>
+                <button type="button" class="btn-dark-xs" id="sheet-move-down-btn">↓ 下へ</button>
+              </div>
+            </div>
+
+            <div class="sheet-footer">
+              <button type="button" class="btn-danger-xs" id="sheet-delete-btn">削除</button>
+              <div class="sheet-footer-right">
+                <button type="button" class="btn-dark-outline-sm hidden" id="sheet-save-next-btn">保存して次へ</button>
+                <button type="submit" class="btn-prism-sm">LOCK IN</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==================== BOTTOM SHEET: GOAL EDITOR ==================== -->
+      <div class="sheet-backdrop hidden" id="goal-modal" role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
+        <div class="sheet-panel">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <div>
+              <span class="micro-label">NORTH STAR</span>
+              <h3 class="sheet-title" id="goal-modal-title">目標を設定する</h3>
+            </div>
+            <button type="button" class="header-icon-btn" id="goal-modal-close" aria-label="閉じる">✕</button>
+          </div>
+
+          <form id="goal-form" class="sheet-form">
+            <div class="field">
+              <label for="goal-title-input">達成したい目標</label>
+              <input type="text" id="goal-title-input" required maxlength="100" placeholder="例：体脂肪率12%＆TOEIC 800点達成" />
+            </div>
+
+            <div class="field">
+              <label for="goal-why-input">自分への誓い・理由（任意）</label>
+              <input type="text" id="goal-why-input" maxlength="140" placeholder="例：妥協のない毎日を積み上げ、理想の自分に到達する" />
+            </div>
+
+            <div class="field-row-2">
+              <div class="field">
+                <label for="goal-start-input">開始日</label>
+                <input type="date" id="goal-start-input" />
+              </div>
+              <div class="field">
+                <label for="goal-target-input">目標期限</label>
+                <input type="date" id="goal-target-input" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>中間マイルストーン（任意）</label>
+              <div class="milestone-editor-list" id="milestone-editor-list"></div>
+              <button type="button" class="btn-dark-xs" id="add-milestone-btn">＋ マイルストーン追加</button>
+            </div>
+
+            <div class="sheet-footer">
+              <button type="button" class="btn-danger-xs hidden" id="delete-goal-btn">削除</button>
+              <div class="sheet-footer-right">
+                <button type="button" class="btn-dark-outline-sm" id="goal-cancel-btn">閉じる</button>
+                <button type="submit" class="btn-prism-sm">目標を確定</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==================== BOTTOM SHEET: SETTINGS & ACCENTS ==================== -->
+      <div class="sheet-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+        <div class="sheet-panel">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <div>
+              <span class="micro-label">RITSU OS // SYSTEM</span>
+              <h3 class="sheet-title" id="settings-modal-title">カラー・バックアップ設定</h3>
+            </div>
+            <button type="button" class="header-icon-btn" id="settings-modal-close" aria-label="閉じる">✕</button>
+          </div>
+
+          <div class="settings-list">
+            <div class="settings-box">
+              <h4>近未来アクセントカラー</h4>
+              <p>気分や規律モードに合わせてコックピットの光を切り替えられます。</p>
+              <div class="accent-grid">
+                <button type="button" class="accent-choice active" data-accent-opt="sapphire">
+                  <span class="accent-swatch sw-sapphire"></span>
+                  <span>サファイア</span>
+                </button>
+                <button type="button" class="accent-choice" data-accent-opt="gold">
+                  <span class="accent-swatch sw-gold"></span>
+                  <span>シャンパン金</span>
+                </button>
+                <button type="button" class="accent-choice" data-accent-opt="emerald">
+                  <span class="accent-swatch sw-emerald"></span>
+                  <span>エメラルド</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-box">
+              <h4>データバックアップ（JSON）</h4>
+              <p>日々の規律記録や目標をJSONファイルに保存・復元できます。</p>
+              <div class="settings-row">
+                <button type="button" class="btn-prism-sm" id="export-data-btn">保存する</button>
+                <label class="btn-dark-outline-sm file-label">
+                  復元する
+                  <input type="file" id="import-data-input" accept="application/json" hidden />
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-box">
+              <h4>テンプレート・初期化</h4>
+              <p>SGIR流のストイック規律テンプレートを追加、または全データを初期化します。</p>
+              <div class="settings-row">
+                <button type="button" class="btn-dark-outline-sm" id="settings-load-sample-btn">SGIR例を追加</button>
+                <button type="button" class="btn-danger-xs" id="reset-all-data-btn">全リセット</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Frame Toast -->
+      <div class="toast hidden" id="toast" role="status" aria-live="polite">
+        <span class="toast-message" id="toast-message"></span>
+        <button type="button" class="toast-action hidden" id="toast-action-btn">元に戻す</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  if (root) {
+    root.RitsuEngine = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const STORAGE_KEY = 'ritsu_discipline_app_v1';
+  const CURRENT_VERSION = 2;
+  const MAX_DAILY_ITEMS = 50;
+  const MIN_DAILY_ITEMS = 1;
+
+  const RANK_TIERS = [
+    { level: 1, minDays: 0, titleJa: '始動', titleEn: 'INITIATE', isGold: false },
+    { level: 2, minDays: 3, titleJa: '習慣', titleEn: 'STEADY', isGold: false },
+    { level: 3, minDays: 7, titleJa: '鉄律', titleEn: 'IRON WILL', isGold: false },
+    { level: 4, minDays: 14, titleJa: '覚醒', titleEn: 'FOCUS', isGold: true },
+    { level: 5, minDays: 30, titleJa: '不動', titleEn: 'UNSHAKABLE', isGold: true },
+    { level: 6, minDays: 60, titleJa: '達人', titleEn: 'SOVEREIGN', isGold: true },
+  ];
+
+  const CATEGORIES = [
+    { id: 'none', label: '色なし' },
+    { id: 'study', label: '学習' },
+    { id: 'health', label: '運動・健康' },
+    { id: 'work', label: '仕事' },
+    { id: 'life', label: '生活・習慣' },
+    { id: 'create', label: '創作・趣味' },
+  ];
+
+  const PLACEHOLDER_HINTS = [
+    '例：朝6時30分に起きて水を飲む',
+    '例：目標に向けた学習を30分行う',
+    '例：筋トレ・ストレッチを15分行う',
+    '例：本を10ページ以上読む',
+    '例：寝る前にスマホを置いて1日を振り返る',
+    '例：明日の準備を5分で済ませる',
+    '例：集中タイムを1セットやり切る',
+  ];
+
+  const SAMPLE_ROUTINE = [
+    { title: '朝6時に起床し、スマホを見ずに始動する', note: '06:00 厳守', category: 'life' },
+    { title: '筋トレまたはランニングで体を鍛える', note: '45分・妥協なし', category: 'health' },
+    { title: '目標に向けたディープワーク・学習', note: '60分・通知OFF', category: 'study' },
+    { title: 'クリーンな食事・水分2Lを徹底する', note: 'ジャンク禁止', category: 'health' },
+    { title: '寝る前に1日を振り返り、明日の準備を終える', note: '23:00まで', category: 'life' },
+  ];
+
+  const WEEKDAYS_JA = ['日', '月', '火', '水', '木', '金', '土'];
+
+  function createId(prefix) {
+    return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  }
+
+  function cloneState(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function toDateKey(date) {
+    const d = date instanceof Date ? date : new Date();
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+
+  function parseDateKey(dateKey) {
+    const parts = String(dateKey).split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) {
+      return new Date();
+    }
+    return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+  }
+
+  function shiftDateKey(dateKey, deltaDays) {
+    const d = parseDateKey(dateKey);
+    d.setDate(d.getDate() + deltaDays);
+    return toDateKey(d);
+  }
+
+  function diffDays(fromKey, toKey) {
+    const a = parseDateKey(fromKey);
+    const b = parseDateKey(toKey);
+    const msPerDay = 24 * 60 * 60 * 1000;
+    return Math.round((b.getTime() - a.getTime()) / msPerDay);
+  }
+
+  function formatJapaneseDate(dateKey) {
+    const d = parseDateKey(dateKey);
+    const w = WEEKDAYS_JA[d.getDay()];
+    return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 (${w})`;
+  }
+
+  function formatShortJapaneseDate(dateKey) {
+    const d = parseDateKey(dateKey);
+    return `${d.getMonth() + 1}月${d.getDate()}日`;
+  }
+
+  function createEmptyRoutineItem(overrides) {
+    return Object.assign(
+      {
+        id: createId('rt'),
+        title: '',
+        note: '',
+        category: 'none',
+      },
+      overrides || {}
+    );
+  }
+
+  function createDayItemFromRoutine(rt, completed) {
+    return {
+      id: createId('di'),
+      routineId: rt.id,
+      scope: 'daily',
+      title: rt.title || '',
+      note: rt.note || '',
+      category: rt.category || 'none',
+      completed: Boolean(completed),
+    };
+  }
+
+  function createOnceDayItem(overrides) {
+    return Object.assign(
+      {
+        id: createId('di'),
+        routineId: null,
+        scope: 'once',
+        title: '',
+        note: '',
+        category: 'none',
+        completed: false,
+      },
+      overrides || {}
+    );
+  }
+
+  function createDefaultState(todayKey) {
+    const today = todayKey || toDateKey(new Date());
+    const goalId = createId('goal');
+    const routine = [
+      createEmptyRoutineItem(),
+      createEmptyRoutineItem(),
+      createEmptyRoutineItem(),
+    ];
+
+    return {
+      version: CURRENT_VERSION,
+      theme: 'sapphire',
+      soundEnabled: true,
+      goals: [
+        {
+          id: goalId,
+          title: '',
+          why: '',
+          startDate: today,
+          targetDate: '',
+          milestones: [],
+        },
+      ],
+      activeGoalId: goalId,
+      routine,
+      days: {
+        [today]: {
+          items: routine.map((rt) => createDayItemFromRoutine(rt, false)),
+          rating: '',
+          reflection: '',
+        },
+      },
+    };
+  }
+
+  function normalizeState(raw, todayKey) {
+    const fallback = createDefaultState(todayKey);
+    if (!raw || typeof raw !== 'object') return fallback;
+
+    const VALID_THEMES = ['sapphire', 'gold', 'emerald'];
+    const migratedTheme = VALID_THEMES.includes(raw.theme) ? raw.theme : 'sapphire';
+
+    const state = {
+      version: CURRENT_VERSION,
+      theme: migratedTheme,
+      soundEnabled: raw.soundEnabled !== false,
+      goals: Array.isArray(raw.goals) && raw.goals.length > 0
+        ? raw.goals.map((g) => ({
+            id: typeof g.id === 'string' && g.id ? g.id : createId('goal'),
+            title: typeof g.title === 'string' ? g.title : '',
+            why: typeof g.why === 'string' ? g.why : '',
+            startDate: typeof g.startDate === 'string' && g.startDate ? g.startDate : (todayKey || toDateKey(new Date())),
+            targetDate: typeof g.targetDate === 'string' ? g.targetDate : '',
+            milestones: Array.isArray(g.milestones)
+              ? g.milestones
+                  .filter((m) => m && typeof m.text === 'string')
+                  .map((m) => ({
+                    id: typeof m.id === 'string' && m.id ? m.id : createId('ms'),
+                    text: m.text,
+                    done: Boolean(m.done),
+                  }))
+              : [],
+          }))
+        : fallback.goals,
+      activeGoalId: '',
+      routine: Array.isArray(raw.routine) && raw.routine.length > 0
+        ? raw.routine.map((rt) => ({
+            id: typeof rt.id === 'string' && rt.id ? rt.id : createId('rt'),
+            title: typeof rt.title === 'string' ? rt.title : '',
+            note: typeof rt.note === 'string' ? rt.note : '',
+            category: CATEGORIES.some((c) => c.id === rt.category) ? rt.category : 'none',
+          }))
+        : fallback.routine,
+      days: {},
+    };
+
+    state.activeGoalId = state.goals.some((g) => g.id === raw.activeGoalId)
+      ? raw.activeGoalId
+      : state.goals[0].id;
+
+    if (raw.days && typeof raw.days === 'object') {
+      for (const [dk, rec] of Object.entries(raw.days)) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dk) || !rec || typeof rec !== 'object') continue;
+        state.days[dk] = {
+          items: Array.isArray(rec.items)
+            ? rec.items.map((it) => ({
+                id: typeof it.id === 'string' && it.id ? it.id : createId('di'),
+                routineId: typeof it.routineId === 'string' ? it.routineId : null,
+                scope: it.scope === 'once' ? 'once' : 'daily',
+                title: typeof it.title === 'string' ? it.title : '',
+                note: typeof it.note === 'string' ? it.note : '',
+                category: CATEGORIES.some((c) => c.id === it.category) ? it.category : 'none',
+                completed: Boolean(it.completed),
+              }))
+            : [],
+          rating: ['great', 'good', 'retry'].includes(rec.rating) ? rec.rating : '',
+          reflection: typeof rec.reflection === 'string' ? rec.reflection : '',
+        };
+      }
+    }
+
+    return state;
+  }
+
+  /**
+   * Synchronize a day record with the current routine for today or future dates.
+   * Past dates keep their immutable historical snapshot.
+   */
+  function getSyncedDayRecord(state, dateKey, todayKey) {
+    const isPast = dateKey < todayKey;
+    const existing = state.days[dateKey];
+
+    if (isPast) {
+      if (existing) {
+        return existing;
+      }
+      // Return transient preview from routine without mutating state until edited
+      return {
+        items: state.routine.map((rt) => createDayItemFromRoutine(rt, false)),
+        rating: '',
+        reflection: '',
+        _isVirtual: true,
+      };
+    }
+
+    // Today or future: merge current routine order & fields while preserving completion & once items
+    const existingItems = existing ? existing.items : [];
+    const byRoutineId = new Map();
+    const onceItems = [];
+
+    for (const item of existingItems) {
+      if (item.scope === 'once' || !item.routineId) {
+        onceItems.push(item);
+      } else {
+        byRoutineId.set(item.routineId, item);
+      }
+    }
+
+    const syncedDaily = state.routine.map((rt) => {
+      const prev = byRoutineId.get(rt.id);
+      if (prev) {
+        return {
+          ...prev,
+          scope: 'daily',
+          routineId: rt.id,
+          title: rt.title,
+          note: rt.note,
+          category: rt.category,
+        };
+      }
+      return createDayItemFromRoutine(rt, false);
+    });
+
+    return {
+      items: [...syncedDaily, ...onceItems],
+      rating: existing ? existing.rating : '',
+      reflection: existing ? existing.reflection : '',
+    };
+  }
+
+  function ensureMaterializedDay(state, dateKey, todayKey) {
+    const record = getSyncedDayRecord(state, dateKey, todayKey);
+    if (record._isVirtual) {
+      const clean = {
+        items: record.items,
+        rating: record.rating,
+        reflection: record.reflection,
+      };
+      state.days[dateKey] = clean;
+      return clean;
+    }
+    state.days[dateKey] = record;
+    return record;
+  }
+
+  function getDayProgress(items) {
+    const list = Array.isArray(items) ? items : [];
+    const filled = list.filter((it) => it.title && it.title.trim().length > 0);
+    const totalFilled = filled.length;
+    const completedCount = filled.filter((it) => it.completed).length;
+    const unfilledCount = list.length - totalFilled;
+    const percent = totalFilled === 0 ? 0 : Math.round((completedCount / totalFilled) * 100);
+    const isPerfect = totalFilled > 0 && completedCount === totalFilled;
+
+    let level = 0;
+    if (isPerfect) level = 3;
+    else if (percent >= 50) level = 2;
+    else if (completedCount > 0) level = 1;
+
+    return {
+      totalSlots: list.length,
+      totalFilled,
+      completedCount,
+      unfilledCount,
+      percent,
+      isPerfect,
+      level,
+    };
+  }
+
+  function setDailyItemCount(state, dateKey, requestedCount, todayKey) {
+    const targetCount = Math.max(MIN_DAILY_ITEMS, Math.min(MAX_DAILY_ITEMS, Math.floor(Number(requestedCount) || MIN_DAILY_ITEMS)));
+    const isPast = dateKey < todayKey;
+    const day = ensureMaterializedDay(state, dateKey, todayKey);
+    const removedItems = [];
+
+    if (isPast) {
+      const dailyIndices = [];
+      day.items.forEach((it, idx) => {
+        if (it.scope !== 'once') dailyIndices.push(idx);
+      });
+      const currentCount = dailyIndices.length;
+
+      if (targetCount > currentCount) {
+        const diff = targetCount - currentCount;
+        const insertAt = day.items.findIndex((it) => it.scope === 'once');
+        const newItems = Array.from({ length: diff }, () => createDayItemFromRoutine(createEmptyRoutineItem(), false));
+        if (insertAt === -1) {
+          day.items.push(...newItems);
+        } else {
+          day.items.splice(insertAt, 0, ...newItems);
+        }
+      } else if (targetCount < currentCount) {
+        let toRemove = currentCount - targetCount;
+        // Remove empty trailing daily items first
+        for (let i = day.items.length - 1; i >= 0 && toRemove > 0; i--) {
+          if (day.items[i].scope !== 'once' && !day.items[i].title.trim()) {
+            removedItems.push(day.items.splice(i, 1)[0]);
+            toRemove--;
+          }
+        }
+        // Then remove trailing filled daily items
+        for (let i = day.items.length - 1; i >= 0 && toRemove > 0; i--) {
+          if (day.items[i].scope !== 'once') {
+            removedItems.push(day.items.splice(i, 1)[0]);
+            toRemove--;
+          }
+        }
+      }
+
+      return { targetCount, removedItems };
+    }
+
+    // Today or future: adjust state.routine and resync day
+    const currentCount = state.routine.length;
+    if (targetCount > currentCount) {
+      const diff = targetCount - currentCount;
+      for (let i = 0; i < diff; i++) {
+        state.routine.push(createEmptyRoutineItem());
+      }
+    } else if (targetCount < currentCount) {
+      let toRemove = currentCount - targetCount;
+      // Prefer removing blank trailing routine slots first
+      for (let i = state.routine.length - 1; i >= 0 && toRemove > 0; i--) {
+        if (!state.routine[i].title.trim()) {
+          removedItems.push(state.routine.splice(i, 1)[0]);
+          toRemove--;
+        }
+      }
+      // If still need to reduce, remove from the end
+      for (let i = state.routine.length - 1; i >= 0 && toRemove > 0; i--) {
+        removedItems.push(state.routine.splice(i, 1)[0]);
+        toRemove--;
+      }
+    }
+
+    state.days[dateKey] = getSyncedDayRecord(state, dateKey, todayKey);
+    return { targetCount, removedItems };
+  }
+
+  function addItem(state, dateKey, scope, todayKey) {
+    const isPast = dateKey < todayKey;
+    const day = ensureMaterializedDay(state, dateKey, todayKey);
+
+    if (scope === 'once' || isPast) {
+      const newItem = scope === 'once'
+        ? createOnceDayItem()
+        : createDayItemFromRoutine(createEmptyRoutineItem(), false);
+      day.items.push(newItem);
+      return newItem.id;
+    }
+
+    if (state.routine.length >= MAX_DAILY_ITEMS) {
+      return null;
+    }
+    const newRt = createEmptyRoutineItem();
+    state.routine.push(newRt);
+    state.days[dateKey] = getSyncedDayRecord(state, dateKey, todayKey);
+    const created = state.days[dateKey].items.find((it) => it.routineId === newRt.id);
+    return created ? created.id : null;
+  }
+
+  function updateItemField(state, dateKey, itemId, patch, todayKey) {
+    const isPast = dateKey < todayKey;
+    const day = ensureMaterializedDay(state, dateKey, todayKey);
+    const item = day.items.find((it) => it.id === itemId);
+    if (!item) return null;
+
+    if (typeof patch.title === 'string') {
+      item.title = patch.title;
+      if (!item.title.trim()) {
+        item.completed = false;
+      }
+    }
+    if (typeof patch.note === 'string') {
+      item.note = patch.note;
+    }
+    if (typeof patch.category === 'string' && CATEGORIES.some((c) => c.id === patch.category)) {
+      item.category = patch.category;
+    }
+    if (typeof patch.completed === 'boolean') {
+      if (item.title.trim().length > 0) {
+        item.completed = patch.completed;
+      }
+    }
+
+    if (!isPast && item.scope === 'daily' && item.routineId) {
+      const rt = state.routine.find((r) => r.id === item.routineId);
+      if (rt) {
+        if (typeof patch.title === 'string') rt.title = patch.title;
+        if (typeof patch.note === 'string') rt.note = patch.note;
+        if (typeof patch.category === 'string' && CATEGORIES.some((c) => c.id === patch.category)) {
+          rt.category = patch.category;
+        }
+      }
+    }
+
+    return item;
+  }
+
+  function toggleItemScope(state, dateKey, itemId, todayKey) {
+    if (dateKey < todayKey) return null;
+    const day = ensureMaterializedDay(state, dateKey, todayKey);
+    const item = day.items.find((it) => it.id === itemId);
+    if (!item) return null;
+
+    if (item.scope === 'daily') {
+      // Keep at least 1 daily routine slot? If it's the last daily slot, still allow if user wants, or create blank if routine becomes empty?
+      // Better: allow converting to once only if routine has > 1 item, OR keep routine with 1 empty slot if needed.
+      if (item.routineId) {
+        state.routine = state.routine.filter((r) => r.id !== item.routineId);
+        if (state.routine.length === 0) {
+          state.routine.push(createEmptyRoutineItem());
+        }
+      }
+      item.scope = 'once';
+      item.routineId = null;
+    } else {
+      if (state.routine.length >= MAX_DAILY_ITEMS) return null;
+      const newRt = createEmptyRoutineItem({
+        title: item.title,
+        note: item.note,
+        category: item.category,
+      });
+      state.routine.push(newRt);
+      item.scope = 'daily';
+      item.routineId = newRt.id;
+    }
+
+    state.days[dateKey] = getSyncedDayRecord(state, dateKey, todayKey);
+    return item;
+  }
+
+  function removeItem(state, dateKey, itemId, todayKey) {
+    const isPast = dateKey < todayKey;
+    const day = ensureMaterializedDay(state, dateKey, todayKey);
+    const idx = day.items.findIndex((it) => it.id === itemId);
+    if (idx === -1) return null;
+
+    const [removed] = day.items.splice(idx, 1);
+
+    if (!isPast && removed.scope === 'daily' && removed.routineId) {
+      state.routine = state.routine.filter((r) => r.id !== removed.routineId);
+      if (state.routine.length === 0) {
+        state.routine.push(createEmptyRoutineItem());
+      }
+      state.days[dateKey] = getSyncedDayRecord(state, dateKey, todayKey);
+    } else if (day.items.length === 0) {
+      day.items.push(createDayItemFromRoutine(createEmptyRoutineItem(), false));
+    }
+
+    return removed;
+  }
+
+  function reorderItems(state, dateKey, fromIndex, toIndex, todayKey) {
+    const isPast = dateKey < todayKey;
+    const day = ensureMaterializedDay(state, dateKey, todayKey);
+    if (
+      fromIndex === toIndex ||
+      fromIndex < 0 ||
+      toIndex < 0 ||
+      fromIndex >= day.items.length ||
+      toIndex >= day.items.length
+    ) {
+      return false;
+    }
+
+    const [moved] = day.items.splice(fromIndex, 1);
+    day.items.splice(toIndex, 0, moved);
+
+    if (!isPast) {
+      // Update state.routine order to match daily items order
+      const newRoutineOrder = [];
+      for (const item of day.items) {
+        if (item.scope === 'daily' && item.routineId) {
+          const rt = state.routine.find((r) => r.id === item.routineId);
+          if (rt) newRoutineOrder.push(rt);
+        }
+      }
+      if (newRoutineOrder.length === state.routine.length) {
+        state.routine = newRoutineOrder;
+      }
+    }
+
+    return true;
+  }
+
+  function computeStats(state, todayKey, monthYear, monthIndexZeroBased) {
+    const perfectDates = [];
+    let monthTotalFilled = 0;
+    let monthCompleted = 0;
+
+    const allDayKeys = Object.keys(state.days).sort();
+    for (const dk of allDayKeys) {
+      const prog = getDayProgress(state.days[dk].items);
+      if (prog.isPerfect) {
+        perfectDates.push(dk);
+      }
+      const d = parseDateKey(dk);
+      if (d.getFullYear() === monthYear && d.getMonth() === monthIndexZeroBased && prog.totalFilled > 0) {
+        monthTotalFilled += prog.totalFilled;
+        monthCompleted += prog.completedCount;
+      }
+    }
+
+    const perfectSet = new Set(perfectDates);
+
+    // Current streak: start from today if perfect, otherwise from yesterday
+    let currentStreak = 0;
+    let cursor = perfectSet.has(todayKey) ? todayKey : shiftDateKey(todayKey, -1);
+    while (perfectSet.has(cursor)) {
+      currentStreak++;
+      cursor = shiftDateKey(cursor, -1);
+    }
+
+    // Best streak across all history
+    let bestStreak = 0;
+    let run = 0;
+    let prevDate = null;
+    for (const dk of perfectDates) {
+      if (prevDate && diffDays(prevDate, dk) === 1) {
+        run++;
+      } else {
+        run = 1;
+      }
+      if (run > bestStreak) bestStreak = run;
+      prevDate = dk;
+    }
+
+    const monthRate = monthTotalFilled === 0 ? 0 : Math.round((monthCompleted / monthTotalFilled) * 100);
+
+    return {
+      currentStreak,
+      bestStreak,
+      monthRate,
+      totalPerfectDays: perfectDates.length,
+    };
+  }
+
+  function computeDisciplineRank(totalPerfectDays) {
+    const days = Math.max(0, Math.floor(Number(totalPerfectDays) || 0));
+    let tierIndex = 0;
+    for (let i = 0; i < RANK_TIERS.length; i++) {
+      if (days >= RANK_TIERS[i].minDays) tierIndex = i;
+    }
+
+    const current = RANK_TIERS[tierIndex];
+    const next = RANK_TIERS[tierIndex + 1] || null;
+
+    if (!next) {
+      return {
+        level: current.level,
+        name: `${current.titleJa} ${current.titleEn}`,
+        shortLabel: `LV.${current.level} ${current.titleJa}`,
+        progressPercent: 100,
+        daysToNext: 0,
+        isMax: true,
+        isGold: true,
+      };
+    }
+
+    const span = next.minDays - current.minDays;
+    const gained = days - current.minDays;
+    const progressPercent = Math.max(0, Math.min(100, Math.round((gained / span) * 100)));
+
+    return {
+      level: current.level,
+      name: `${current.titleJa} ${current.titleEn}`,
+      shortLabel: `LV.${current.level} ${current.titleJa}`,
+      progressPercent,
+      daysToNext: next.minDays - days,
+      isMax: false,
+      isGold: current.isGold,
+    };
+  }
+
+  function getGoalProgress(goal, todayKey) {
+    if (!goal) return null;
+    const result = {
+      daysRemaining: null,
+      daysLabel: '',
+      timePercent: null,
+      milestoneDone: 0,
+      milestoneTotal: 0,
+      milestonePercent: null,
+    };
+
+    if (goal.targetDate && /^\d{4}-\d{2}-\d{2}$/.test(goal.targetDate)) {
+      const rem = diffDays(todayKey, goal.targetDate);
+      result.daysRemaining = rem;
+      if (rem > 0) {
+        result.daysLabel = `目標日まで あと ${rem}日`;
+      } else if (rem === 0) {
+        result.daysLabel = '今日が目標日';
+      } else {
+        result.daysLabel = `目標日から ${Math.abs(rem)}日経過`;
+      }
+
+      if (goal.startDate && /^\d{4}-\d{2}-\d{2}$/.test(goal.startDate)) {
+        const totalSpan = diffDays(goal.startDate, goal.targetDate);
+        if (totalSpan > 0) {
+          const elapsed = diffDays(goal.startDate, todayKey);
+          result.timePercent = Math.max(0, Math.min(100, Math.round((elapsed / totalSpan) * 100)));
+        }
+      }
+    }
+
+    if (Array.isArray(goal.milestones) && goal.milestones.length > 0) {
+      result.milestoneTotal = goal.milestones.length;
+      result.milestoneDone = goal.milestones.filter((m) => m.done).length;
+      result.milestonePercent = Math.round((result.milestoneDone / result.milestoneTotal) * 100);
+    }
+
+    return result;
+  }
+
+  return {
+    STORAGE_KEY,
+    MAX_DAILY_ITEMS,
+    MIN_DAILY_ITEMS,
+    CATEGORIES,
+    PLACEHOLDER_HINTS,
+    SAMPLE_ROUTINE,
+    createId,
+    cloneState,
+    toDateKey,
+    parseDateKey,
+    shiftDateKey,
+    diffDays,
+    formatJapaneseDate,
+    formatShortJapaneseDate,
+    createEmptyRoutineItem,
+    createDayItemFromRoutine,
+    createOnceDayItem,
+    createDefaultState,
+    normalizeState,
+    getSyncedDayRecord,
+    ensureMaterializedDay,
+    getDayProgress,
+    setDailyItemCount,
+    addItem,
+    updateItemField,
+    toggleItemScope,
+    removeItem,
+    reorderItems,
+    computeStats,
+    computeDisciplineRank,
+    getGoalProgress,
+  };
+});
+
+  </script>
+  <script>
+(function () {
+  'use strict';
+
+  const E = window.RitsuEngine;
+  if (!E) {
+    console.error('RitsuEngine is not loaded.');
+    return;
+  }
+
+  const HERO_RING_CIRC = 2 * Math.PI * 38;   // r = 38
+  const FOCUS_RING_CIRC = 2 * Math.PI * 86;  // r = 86
+  const DEFAULT_DOC_TITLE = 'RITSU OS — GET IT RIGHT | 近未来・規律アプリ';
+  const WEEKDAYS_SHORT = ['日', '月', '火', '水', '木', '金', '土'];
+
+  const STOIC_QUOTES = [
+    'PRECISION. DISCIPLINE. EVOLUTION.',
+    'NO EXCUSES. GET IT RIGHT.',
+    'SYSTEMS OVER EMOTIONS.',
+    'WIN THE MORNING, WIN THE DAY.',
+    'CONTROL THE DAY. CONTROL YOUR LIFE.',
+    'STANDARDS ARE BUILT DAILY.',
+    'DO WHAT YOU SAID YOU WOULD DO.',
+  ];
+
+  let todayKey = E.toDateKey(new Date());
+  let selectedDateKey = todayKey;
+  let calendarYear = E.parseDateKey(todayKey).getFullYear();
+  let calendarMonth = E.parseDateKey(todayKey).getMonth();
+  let activeTab = 'today';
+
+  let state = loadState();
+  let undoSnapshot = null;
+  let toastTimer = null;
+  let editingGoalId = null;
+  let editingItemId = null;
+  let sheetCreatingScope = null;
+  let sheetSelectedCat = 'none';
+  let sheetSelectedScope = 'daily';
+  let lastWasPerfectForDate = {};
+  let justCheckedItemId = null;
+
+  // Focus Sprint Timer
+  let timerDurationSec = 25 * 60;
+  let timerRemainingSec = 25 * 60;
+  let timerIntervalId = null;
+  let audioCtx = null;
+
+  const dom = {
+    html: document.documentElement,
+    statusTime: document.getElementById('status-time'),
+    islandText: document.getElementById('island-text'),
+    appMain: document.getElementById('app-main'),
+    headerStreakPill: document.getElementById('header-streak-pill'),
+    headerStreakText: document.getElementById('header-streak-text'),
+    headerRankPill: document.getElementById('header-rank-pill'),
+    soundToggleBtn: document.getElementById('sound-toggle-btn'),
+    settingsOpenBtn: document.getElementById('settings-open-btn'),
+
+    // Tabs
+    tabViews: document.querySelectorAll('[data-tab-view]'),
+    navTabs: document.querySelectorAll('[data-nav-tab]'),
+    fabAddBtn: document.getElementById('fab-add-btn'),
+
+    // Today HUD Hero
+    heroBlackCard: document.getElementById('hero-black-card'),
+    confettiLayer: document.getElementById('confetti-layer'),
+    heroGoalTrigger: document.getElementById('hero-goal-trigger'),
+    heroGoalText: document.getElementById('hero-goal-text'),
+    heroGoalDays: document.getElementById('hero-goal-days'),
+    heroKicker: document.getElementById('hero-kicker'),
+    heroPercentText: document.getElementById('hero-percent-text'),
+    heroVerdict: document.getElementById('hero-verdict'),
+    heroRingFg: document.getElementById('hero-ring-fg'),
+    heroFractionDone: document.getElementById('hero-fraction-done'),
+    heroFractionTotal: document.getElementById('hero-fraction-total'),
+    energyCells: document.querySelectorAll('#energy-cells .energy-cell'),
+    heroQuote: document.getElementById('hero-quote'),
+    perfectBadge: document.getElementById('perfect-badge'),
+
+    // Date strip & Slots
+    prevDayBtn: document.getElementById('prev-day-btn'),
+    nextDayBtn: document.getElementById('next-day-btn'),
+    jumpTodayBtn: document.getElementById('jump-today-btn'),
+    selectedDateHeading: document.getElementById('selected-date-heading'),
+    dayStateBadge: document.getElementById('day-state-badge'),
+    weekStrip: document.getElementById('week-strip'),
+
+    countControlSub: document.getElementById('count-control-sub'),
+    countDecBtn: document.getElementById('count-dec-btn'),
+    countIncBtn: document.getElementById('count-inc-btn'),
+    itemCountInput: document.getElementById('item-count-input'),
+    presetChips: document.querySelectorAll('[data-preset-count]'),
+
+    starterBanner: document.getElementById('starter-banner'),
+    fillSampleBtn: document.getElementById('fill-sample-btn'),
+    disciplineList: document.getElementById('discipline-list'),
+    addDailyItemBtn: document.getElementById('add-daily-item-btn'),
+    addTodayOnlyBtn: document.getElementById('add-today-only-btn'),
+
+    // Debrief
+    ratingBtns: document.querySelectorAll('.rating-btn'),
+    reflectionNote: document.getElementById('reflection-note'),
+    reflectionSaveStatus: document.getElementById('reflection-save-status'),
+
+    // Focus Tab
+    timerStatusPill: document.getElementById('timer-status-pill'),
+    focusMissionSelect: document.getElementById('focus-mission-select'),
+    timerCard: document.getElementById('timer-card'),
+    timerRingFg: document.getElementById('timer-ring-fg'),
+    timerStatusText: document.getElementById('timer-status-text'),
+    timerClock: document.getElementById('timer-clock'),
+    timerStartBtn: document.getElementById('timer-start-btn'),
+    timerResetBtn: document.getElementById('timer-reset-btn'),
+    timerPresetBtns: document.querySelectorAll('[data-timer-min]'),
+
+    // Goals Tab
+    addGoalBtn: document.getElementById('add-goal-btn'),
+    goalsStack: document.getElementById('goals-stack'),
+
+    // Log Tab
+    logRankChip: document.getElementById('log-rank-chip'),
+    rankName: document.getElementById('rank-name'),
+    rankNextLabel: document.getElementById('rank-next-label'),
+    rankBarFill: document.getElementById('rank-bar-fill'),
+    statCurrentStreak: document.getElementById('stat-current-streak'),
+    statBestStreak: document.getElementById('stat-best-streak'),
+    statMonthRate: document.getElementById('stat-month-rate'),
+    statPerfectTotal: document.getElementById('stat-perfect-total'),
+    calPrevMonthBtn: document.getElementById('cal-prev-month-btn'),
+    calNextMonthBtn: document.getElementById('cal-next-month-btn'),
+    calendarMonthLabel: document.getElementById('calendar-month-label'),
+    calendarGrid: document.getElementById('calendar-grid'),
+    heatmapGrid: document.getElementById('heatmap-grid'),
+    heatmapSummary: document.getElementById('heatmap-summary'),
+
+    // Item Bottom Sheet
+    itemSheet: document.getElementById('item-sheet'),
+    itemSheetKicker: document.getElementById('item-sheet-kicker'),
+    itemSheetTitle: document.getElementById('item-sheet-title'),
+    itemSheetClose: document.getElementById('item-sheet-close'),
+    itemSheetForm: document.getElementById('item-sheet-form'),
+    sheetItemTitle: document.getElementById('sheet-item-title'),
+    sheetItemNote: document.getElementById('sheet-item-note'),
+    sheetCatBtns: document.querySelectorAll('[data-cat-opt]'),
+    sheetScopeField: document.getElementById('sheet-scope-field'),
+    sheetScopeBtns: document.querySelectorAll('[data-scope-opt]'),
+    sheetOrderRow: document.getElementById('sheet-order-row'),
+    sheetMoveUpBtn: document.getElementById('sheet-move-up-btn'),
+    sheetMoveDownBtn: document.getElementById('sheet-move-down-btn'),
+    sheetDeleteBtn: document.getElementById('sheet-delete-btn'),
+    sheetSaveNextBtn: document.getElementById('sheet-save-next-btn'),
+
+    // Goal Bottom Sheet
+    goalModal: document.getElementById('goal-modal'),
+    goalModalTitle: document.getElementById('goal-modal-title'),
+    goalModalClose: document.getElementById('goal-modal-close'),
+    goalForm: document.getElementById('goal-form'),
+    goalTitleInput: document.getElementById('goal-title-input'),
+    goalWhyInput: document.getElementById('goal-why-input'),
+    goalStartInput: document.getElementById('goal-start-input'),
+    goalTargetInput: document.getElementById('goal-target-input'),
+    milestoneEditorList: document.getElementById('milestone-editor-list'),
+    addMilestoneBtn: document.getElementById('add-milestone-btn'),
+    deleteGoalBtn: document.getElementById('delete-goal-btn'),
+    goalCancelBtn: document.getElementById('goal-cancel-btn'),
+
+    // Settings Bottom Sheet
+    settingsModal: document.getElementById('settings-modal'),
+    settingsModalClose: document.getElementById('settings-modal-close'),
+    accentBtns: document.querySelectorAll('[data-accent-opt]'),
+    exportDataBtn: document.getElementById('export-data-btn'),
+    importDataInput: document.getElementById('import-data-input'),
+    settingsLoadSampleBtn: document.getElementById('settings-load-sample-btn'),
+    resetAllDataBtn: document.getElementById('reset-all-data-btn'),
+
+    // Toast
+    toast: document.getElementById('toast'),
+    toastMessage: document.getElementById('toast-message'),
+    toastActionBtn: document.getElementById('toast-action-btn'),
+  };
+
+  // ---- Live Smartphone Clock ----
+  function updateStatusClock() {
+    if (!dom.statusTime) return;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    dom.statusTime.textContent = `${hh}:${mm}`;
+  }
+
+  function updateIslandStatus(isPerfect) {
+    if (!dom.islandText) return;
+    if (timerIntervalId !== null) {
+      dom.islandText.textContent = `LOCKED IN ${formatClock(timerRemainingSec)}`;
+    } else if (isPerfect) {
+      dom.islandText.textContent = 'PERFECT DAY // 100%';
+    } else {
+      dom.islandText.textContent = 'RITSU // ACTIVE';
+    }
+  }
+
+  // ---- Web Audio Synthesized Tactile Sounds ----
+  function getAudioCtx() {
+    if (!state.soundEnabled) return null;
+    try {
+      if (!audioCtx) {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        audioCtx = new AudioCtor();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch {
+      return null;
+    }
+  }
+
+  function playTone(freq, startOffset, duration, gainPeak, type) {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function playCheckSound() {
+    playTone(587.33, 0, 0.11, 0.08, 'triangle');
+    playTone(880.0, 0.05, 0.17, 0.09, 'sine');
+  }
+
+  function playPerfectFanfare() {
+    playTone(523.25, 0.0, 0.2, 0.09, 'triangle');
+    playTone(659.25, 0.07, 0.22, 0.09, 'triangle');
+    playTone(783.99, 0.14, 0.25, 0.1, 'triangle');
+    playTone(1046.5, 0.22, 0.44, 0.11, 'sine');
+  }
+
+  function playTimerDoneSound() {
+    playTone(783.99, 0.0, 0.24, 0.1, 'sine');
+    playTone(1046.5, 0.18, 0.34, 0.11, 'sine');
+    playTone(1046.5, 0.54, 0.44, 0.11, 'sine');
+  }
+
+  // ---- State ----
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(E.STORAGE_KEY);
+      if (!raw) return E.createDefaultState(todayKey);
+      return E.normalizeState(JSON.parse(raw), todayKey);
+    } catch {
+      return E.createDefaultState(todayKey);
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(E.STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // ignore
+    }
+  }
+
+  function applyAccentAndAudio() {
+    const accent = ['sapphire', 'gold', 'emerald'].includes(state.theme) ? state.theme : 'sapphire';
+    dom.html.setAttribute('data-accent', accent);
+    dom.accentBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.accentOpt === accent);
+    });
+
+    const onIcon = dom.soundToggleBtn.querySelector('.icon-sound-on');
+    const offIcon = dom.soundToggleBtn.querySelector('.icon-sound-off');
+    if (onIcon && offIcon) {
+      onIcon.classList.toggle('hidden', !state.soundEnabled);
+      offIcon.classList.toggle('hidden', state.soundEnabled);
+    }
+  }
+
+  function getActiveGoal() {
+    return state.goals.find((g) => g.id === state.activeGoalId) || state.goals[0];
+  }
+
+  function switchTab(tabName) {
+    activeTab = tabName;
+    dom.tabViews.forEach((v) => v.classList.toggle('active', v.dataset.tabView === tabName));
+    dom.navTabs.forEach((t) => t.classList.toggle('active', t.dataset.navTab === tabName));
+    dom.appMain.scrollTop = 0;
+
+    if (tabName === 'focus') renderFocusMissionOptions();
+    if (tabName === 'goals') renderGoalsTab();
+    if (tabName === 'log') renderLogTab();
+  }
+
+  function selectDate(newDateKey, jumpToTodayTab) {
+    selectedDateKey = newDateKey;
+    const d = E.parseDateKey(newDateKey);
+    calendarYear = d.getFullYear();
+    calendarMonth = d.getMonth();
+    const rec = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
+    lastWasPerfectForDate[selectedDateKey] = E.getDayProgress(rec.items).isPerfect;
+    renderAll();
+    if (jumpToTodayTab) switchTab('today');
+  }
+
+  function showToast(message, options) {
+    const opts = options || {};
+    dom.toastMessage.textContent = message;
+    if (opts.undoState) {
+      undoSnapshot = opts.undoState;
+      dom.toastActionBtn.classList.remove('hidden');
+    } else {
+      undoSnapshot = null;
+      dom.toastActionBtn.classList.add('hidden');
+    }
+    dom.toast.classList.remove('hidden');
+
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      dom.toast.classList.add('hidden');
+      undoSnapshot = null;
+    }, opts.duration || 4200);
+  }
+
+  function launchConfetti() {
+    const colors = ['#38bdf8', '#818cf8', '#2dd4bf', '#fbbf24', '#fef08a'];
+    dom.confettiLayer.innerHTML = '';
+    for (let i = 0; i < 30; i++) {
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      const angle = (Math.PI * 2 * i) / 30 + (Math.random() - 0.5) * 0.4;
+      const dist = 55 + Math.random() * 88;
+      piece.style.left = '74%';
+      piece.style.top = '50%';
+      piece.style.backgroundColor = colors[i % colors.length];
+      piece.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+      piece.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+      piece.style.setProperty('--ty', `${Math.sin(angle) * dist - 16}px`);
+      piece.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 520)}deg`);
+      dom.confettiLayer.appendChild(piece);
+    }
+    setTimeout(() => {
+      dom.confettiLayer.innerHTML = '';
+    }, 1300);
+  }
+
+  // ---- Focus Sprint Timer ----
+  function formatClock(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function renderFocusMissionOptions(preferredId) {
+    const todayRec = E.getSyncedDayRecord(state, todayKey, todayKey);
+    const filled = todayRec.items.filter((it) => it.title.trim().length > 0);
+    const prevVal = preferredId || dom.focusMissionSelect.value;
+    dom.focusMissionSelect.innerHTML = '';
+
+    if (filled.length === 0) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = '（TODAYタブで規律を追加すると選択できます）';
+      dom.focusMissionSelect.appendChild(opt);
+      return;
+    }
+
+    filled.forEach((it, idx) => {
+      const opt = document.createElement('option');
+      opt.value = it.id;
+      opt.textContent = `${String(idx + 1).padStart(2, '0')}. ${it.title}${it.completed ? ' [済]' : ''}`;
+      dom.focusMissionSelect.appendChild(opt);
+    });
+
+    if (filled.some((it) => it.id === prevVal)) {
+      dom.focusMissionSelect.value = prevVal;
+    } else {
+      const firstIncomplete = filled.find((it) => !it.completed);
+      if (firstIncomplete) dom.focusMissionSelect.value = firstIncomplete.id;
+    }
+  }
+
+  function renderTimer() {
+    dom.timerClock.textContent = formatClock(timerRemainingSec);
+    const ratio = timerDurationSec > 0 ? timerRemainingSec / timerDurationSec : 0;
+    const offset = FOCUS_RING_CIRC * (1 - ratio);
+    dom.timerRingFg.style.strokeDasharray = String(FOCUS_RING_CIRC);
+    dom.timerRingFg.style.strokeDashoffset = String(offset);
+
+    const isRunning = timerIntervalId !== null;
+    dom.timerCard.classList.toggle('is-running', isRunning);
+    dom.timerStatusPill.classList.toggle('is-live', isRunning);
+    dom.timerStatusPill.textContent = isRunning ? 'LOCKED IN' : (timerRemainingSec === 0 ? 'COMPLETE' : 'STANDBY');
+    dom.timerStartBtn.textContent = isRunning
+      ? 'PAUSE'
+      : (timerRemainingSec < timerDurationSec && timerRemainingSec > 0 ? 'RESUME' : 'START SPRINT');
+
+    if (isRunning) {
+      dom.timerStatusText.textContent = 'LOCKED IN — NO EXCUSES';
+      document.title = `[${formatClock(timerRemainingSec)}] RITSU OS`;
+    } else if (timerRemainingSec === 0) {
+      dom.timerStatusText.textContent = 'SPRINT CLEARED';
+      document.title = DEFAULT_DOC_TITLE;
+    } else {
+      dom.timerStatusText.textContent = 'NO DISTRACTIONS';
+      document.title = DEFAULT_DOC_TITLE;
+    }
+
+    const curProg = E.getDayProgress(E.getSyncedDayRecord(state, selectedDateKey, todayKey).items);
+    updateIslandStatus(curProg.isPerfect);
+  }
+
+  function stopTimerInterval() {
+    if (timerIntervalId !== null) {
+      clearInterval(timerIntervalId);
+      timerIntervalId = null;
+    }
+  }
+
+  function setTimerMinutes(min) {
+    stopTimerInterval();
+    timerDurationSec = min * 60;
+    timerRemainingSec = timerDurationSec;
+    dom.timerPresetBtns.forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.timerMin) === min);
+    });
+    renderTimer();
+  }
+
+  function toggleTimer() {
+    if (timerIntervalId !== null) {
+      stopTimerInterval();
+      renderTimer();
+      return;
+    }
+    if (timerRemainingSec <= 0) timerRemainingSec = timerDurationSec;
+    timerIntervalId = setInterval(() => {
+      timerRemainingSec = Math.max(0, timerRemainingSec - 1);
+      if (timerRemainingSec === 0) {
+        stopTimerInterval();
+        playTimerDoneSound();
+        showToast('集中スプリント完遂！やり抜いた規律をチェックしよう');
+      }
+      renderTimer();
+    }, 1000);
+    renderTimer();
+  }
+
+  // ---- TODAY Renderers ----
+  function renderHeroAndStats(allowCelebrate) {
+    const dayRecord = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
+    const prog = E.getDayProgress(dayRecord.items);
+    const activeGoal = getActiveGoal();
+
+    const hasGoal = activeGoal && activeGoal.title.trim().length > 0;
+    dom.heroGoalText.textContent = hasGoal ? activeGoal.title : '目標をセットする';
+    const gp = E.getGoalProgress(activeGoal, todayKey);
+    if (gp && gp.daysRemaining !== null) {
+      dom.heroGoalDays.textContent = gp.daysRemaining > 0
+        ? `D-${gp.daysRemaining}`
+        : (gp.daysRemaining === 0 ? 'TODAY' : `+${Math.abs(gp.daysRemaining)}d`);
+      dom.heroGoalDays.classList.remove('hidden');
+    } else {
+      dom.heroGoalDays.classList.add('hidden');
+    }
+
+    dom.heroPercentText.innerHTML = `${prog.percent}<small>%</small>`;
+    dom.heroFractionDone.textContent = String(prog.completedCount);
+    dom.heroFractionTotal.textContent = `/ ${prog.totalFilled}`;
+
+    const offset = HERO_RING_CIRC * (1 - prog.percent / 100);
+    dom.heroRingFg.style.strokeDasharray = String(HERO_RING_CIRC);
+    dom.heroRingFg.style.strokeDashoffset = String(offset);
+
+    // 10-cell segmented energy bar
+    const litCells = Math.round((prog.percent / 100) * dom.energyCells.length);
+    dom.energyCells.forEach((cell, i) => {
+      cell.classList.toggle('is-lit', i < litCells);
+    });
+
+    dom.heroBlackCard.classList.toggle('is-perfect', prog.isPerfect);
+    dom.perfectBadge.classList.toggle('hidden', !prog.isPerfect);
+    updateIslandStatus(prog.isPerfect);
+
+    if (prog.totalFilled === 0) {
+      dom.heroVerdict.textContent = 'まずは今日の規律スロットをロックインせよ。';
+    } else if (prog.isPerfect) {
+      dom.heroVerdict.textContent = '完全制覇。今日の規律が未来を創る。';
+    } else if (prog.completedCount === 0) {
+      dom.heroVerdict.textContent = `全${prog.totalFilled}項目。感情を消し、1つ目から始めろ。`;
+    } else {
+      dom.heroVerdict.textContent = `残り${prog.totalFilled - prog.completedCount}項目。最後までやり切れ。`;
+    }
+
+    const dObj = E.parseDateKey(selectedDateKey);
+    const quoteIdx = (dObj.getFullYear() + dObj.getMonth() * 31 + dObj.getDate()) % STOIC_QUOTES.length;
+    dom.heroQuote.textContent = STOIC_QUOTES[quoteIdx];
+
+    const wasPerfect = Boolean(lastWasPerfectForDate[selectedDateKey]);
+    if (allowCelebrate && prog.isPerfect && !wasPerfect) {
+      launchConfetti();
+      playPerfectFanfare();
+    }
+    lastWasPerfectForDate[selectedDateKey] = prog.isPerfect;
+
+    // Stats & Rank
+    const stats = E.computeStats(state, todayKey, calendarYear, calendarMonth);
+    const rank = E.computeDisciplineRank(stats.totalPerfectDays);
+
+    dom.headerStreakText.textContent = String(stats.currentStreak);
+    dom.headerStreakPill.classList.toggle('active', stats.currentStreak > 0);
+    dom.headerRankPill.textContent = rank.shortLabel;
+    dom.headerRankPill.classList.toggle('is-gold', rank.isGold);
+
+    dom.logRankChip.textContent = rank.shortLabel;
+    dom.logRankChip.classList.toggle('is-gold', rank.isGold);
+    dom.rankName.textContent = `LV.${rank.level} ${rank.name}`;
+    dom.rankNextLabel.textContent = rank.isMax ? 'MAX RANK' : `次まで ${rank.daysToNext}日`;
+    dom.rankBarFill.style.width = `${rank.progressPercent}%`;
+    dom.statCurrentStreak.innerHTML = `${stats.currentStreak}<small>日</small>`;
+    dom.statBestStreak.innerHTML = `${stats.bestStreak}<small>日</small>`;
+    dom.statMonthRate.innerHTML = `${stats.monthRate}<small>%</small>`;
+    dom.statPerfectTotal.innerHTML = `${stats.totalPerfectDays}<small>日</small>`;
+  }
+
+  function renderDateStrip() {
+    const d = E.parseDateKey(selectedDateKey);
+    const dow = WEEKDAYS_SHORT[d.getDay()];
+    dom.selectedDateHeading.textContent = `${d.getMonth() + 1}月${d.getDate()}日 (${dow})`;
+
+    dom.dayStateBadge.classList.remove('is-past', 'is-future');
+    if (selectedDateKey === todayKey) {
+      dom.dayStateBadge.textContent = 'TODAY';
+      dom.jumpTodayBtn.classList.add('hidden');
+    } else if (selectedDateKey < todayKey) {
+      dom.dayStateBadge.textContent = 'ARCHIVE';
+      dom.dayStateBadge.classList.add('is-past');
+      dom.jumpTodayBtn.classList.remove('hidden');
+    } else {
+      dom.dayStateBadge.textContent = 'PLAN';
+      dom.dayStateBadge.classList.add('is-future');
+      dom.jumpTodayBtn.classList.remove('hidden');
+    }
+
+    const startOfWeek = E.shiftDateKey(selectedDateKey, -d.getDay());
+    dom.weekStrip.innerHTML = '';
+
+    for (let i = 0; i < 7; i++) {
+      const dk = E.shiftDateKey(startOfWeek, i);
+      const cellDate = E.parseDateKey(dk);
+      const saved = state.days[dk];
+      const lvl = saved ? E.getDayProgress(saved.items).level : 0;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `wk-btn lvl-${lvl}${dk === selectedDateKey ? ' is-selected' : ''}${dk === todayKey ? ' is-today' : ''}`;
+      btn.innerHTML = `
+        <span class="wk-dow">${WEEKDAYS_SHORT[i]}</span>
+        <span class="wk-num num">${cellDate.getDate()}</span>
+        <span class="wk-dot"></span>
+      `;
+      btn.addEventListener('click', () => selectDate(dk, false));
+      dom.weekStrip.appendChild(btn);
+    }
+  }
+
+  function renderSlotControls(dayRecord) {
+    const dailyCount = dayRecord.items.filter((it) => it.scope !== 'once').length;
+    const onceCount = dayRecord.items.filter((it) => it.scope === 'once').length;
+
+    dom.itemCountInput.value = String(dailyCount);
+    dom.countDecBtn.disabled = dailyCount <= E.MIN_DAILY_ITEMS;
+    dom.countIncBtn.disabled = dailyCount >= E.MAX_DAILY_ITEMS;
+    dom.countControlSub.textContent = onceCount > 0
+      ? `毎日 ${dailyCount} ＋ 今日だけ ${onceCount}`
+      : `毎日の規律 ${dailyCount}項目`;
+
+    dom.presetChips.forEach((chip) => {
+      chip.classList.toggle('active', Number(chip.dataset.presetCount) === dailyCount);
+    });
+  }
+
+  function renderMissionList() {
+    const dayRecord = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
+    const prog = E.getDayProgress(dayRecord.items);
+
+    renderSlotControls(dayRecord);
+    dom.starterBanner.classList.toggle('hidden', prog.totalFilled > 0);
+    dom.disciplineList.innerHTML = '';
+
+    dayRecord.items.forEach((item, index) => {
+      const isEmpty = !item.title.trim();
+      const li = document.createElement('li');
+      li.className = `mission-card${item.completed ? ' is-completed' : ''}${isEmpty ? ' is-empty' : ''}`;
+      if (justCheckedItemId && justCheckedItemId === item.id) {
+        li.classList.add('just-checked');
+      }
+      li.dataset.cat = item.category || 'none';
+
+      if (isEmpty) {
+        const tapBtn = document.createElement('button');
+        tapBtn.type = 'button';
+        tapBtn.className = 'mission-tap-zone';
+        tapBtn.innerHTML = `
+          <span class="slot-plus-ring">＋</span>
+          <div class="mission-body">
+            <div class="mission-top-line">
+              <span class="mission-num num">SLOT ${String(index + 1).padStart(2, '0')} · STANDBY</span>
+            </div>
+            <div class="mission-empty-title">タップしてやるべきことをロックイン</div>
+          </div>
+        `;
+        tapBtn.addEventListener('click', () => openItemSheet(item.id, null));
+        li.appendChild(tapBtn);
+      } else {
+        const tapZone = document.createElement('button');
+        tapZone.type = 'button';
+        tapZone.className = 'mission-tap-zone';
+        tapZone.setAttribute('aria-pressed', item.completed ? 'true' : 'false');
+
+        const checkBox = document.createElement('span');
+        checkBox.className = 'mission-check';
+        checkBox.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+        const body = document.createElement('div');
+        body.className = 'mission-body';
+
+        const topLine = document.createElement('div');
+        topLine.className = 'mission-top-line';
+        const numSpan = document.createElement('span');
+        numSpan.className = 'mission-num num';
+        numSpan.textContent = String(index + 1).padStart(2, '0');
+        topLine.appendChild(numSpan);
+
+        const catInfo = E.CATEGORIES.find((c) => c.id === item.category);
+        if (catInfo && catInfo.id !== 'none') {
+          const catTag = document.createElement('span');
+          catTag.className = 'mission-tag';
+          catTag.textContent = catInfo.label;
+          topLine.appendChild(catTag);
+        }
+
+        if (item.scope === 'once') {
+          const onceTag = document.createElement('span');
+          onceTag.className = 'mission-tag is-once';
+          onceTag.textContent = 'この日だけ';
+          topLine.appendChild(onceTag);
+        }
+
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'mission-title';
+        titleDiv.textContent = item.title;
+
+        body.appendChild(topLine);
+        body.appendChild(titleDiv);
+
+        if (item.note && item.note.trim()) {
+          const subRow = document.createElement('div');
+          subRow.className = 'mission-sub-row';
+          const noteSpan = document.createElement('span');
+          noteSpan.className = 'mission-note-pill';
+          noteSpan.textContent = item.note;
+          subRow.appendChild(noteSpan);
+          body.appendChild(subRow);
+        }
+
+        tapZone.appendChild(checkBox);
+        tapZone.appendChild(body);
+
+        tapZone.addEventListener('click', () => {
+          const liveDay = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
+          const liveItem = liveDay.items.find((it) => it.id === item.id);
+          const nextCompleted = liveItem ? !liveItem.completed : !item.completed;
+          E.updateItemField(state, selectedDateKey, item.id, { completed: nextCompleted }, todayKey);
+          saveState();
+
+          justCheckedItemId = nextCompleted ? item.id : null;
+          const afterProg = E.getDayProgress(E.getSyncedDayRecord(state, selectedDateKey, todayKey).items);
+          if (nextCompleted && !afterProg.isPerfect) {
+            playCheckSound();
+          }
+          renderTodayView(true);
+          justCheckedItemId = null;
+        });
+
+        const rightBtns = document.createElement('div');
+        rightBtns.className = 'mission-right-btns';
+
+        if (selectedDateKey === todayKey && !item.completed) {
+          const focusBtn = document.createElement('button');
+          focusBtn.type = 'button';
+          focusBtn.className = 'mission-mini-btn';
+          focusBtn.title = 'この項目で集中タイマーを開始';
+          focusBtn.setAttribute('aria-label', '集中モードへ');
+          focusBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`;
+          focusBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            switchTab('focus');
+            renderFocusMissionOptions(item.id);
+          });
+          rightBtns.appendChild(focusBtn);
+        }
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'mission-mini-btn';
+        editBtn.title = '編集・並び替え・削除';
+        editBtn.setAttribute('aria-label', '編集');
+        editBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`;
+        editBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          openItemSheet(item.id, null);
+        });
+        rightBtns.appendChild(editBtn);
+
+        li.appendChild(tapZone);
+        li.appendChild(rightBtns);
+      }
+
+      dom.disciplineList.appendChild(li);
+    });
+  }
+
+  function renderDebrief() {
+    const dayRecord = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
+    dom.ratingBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.rating === dayRecord.rating);
+    });
+    if (document.activeElement !== dom.reflectionNote) {
+      dom.reflectionNote.value = dayRecord.reflection || '';
+    }
+  }
+
+  function renderTodayView(allowCelebrate) {
+    renderHeroAndStats(allowCelebrate);
+    renderDateStrip();
+    renderMissionList();
+    renderDebrief();
+  }
+
+  // ---- GOALS TAB ----
+  function renderGoalsTab() {
+    dom.goalsStack.innerHTML = '';
+
+    state.goals.forEach((g, idx) => {
+      const isActive = g.id === state.activeGoalId;
+      const gp = E.getGoalProgress(g, todayKey);
+
+      const card = document.createElement('article');
+      card.className = `goal-card-mobile${isActive ? ' is-active' : ''}`;
+
+      const head = document.createElement('div');
+      head.className = 'goal-card-head';
+
+      const statusBadge = document.createElement('span');
+      statusBadge.className = 'goal-status-badge';
+      statusBadge.textContent = isActive ? 'MAIN GOAL' : `GOAL ${idx + 1}`;
+      head.appendChild(statusBadge);
+
+      if (gp && gp.daysLabel) {
+        const daysBadge = document.createElement('span');
+        daysBadge.className = 'goal-days-badge num';
+        daysBadge.textContent = gp.daysLabel;
+        head.appendChild(daysBadge);
+      }
+
+      const title = document.createElement('h3');
+      title.className = 'goal-card-title';
+      title.textContent = g.title.trim() || '未設定の目標（編集から入力）';
+
+      card.appendChild(head);
+      card.appendChild(title);
+
+      if (g.why && g.why.trim()) {
+        const why = document.createElement('p');
+        why.className = 'goal-card-why';
+        why.textContent = g.why;
+        card.appendChild(why);
+      }
+
+      if (gp && (gp.milestoneTotal > 0 || gp.timePercent !== null)) {
+        const pct = gp.milestoneTotal > 0 ? gp.milestonePercent : gp.timePercent;
+        const label = gp.milestoneTotal > 0
+          ? `マイルストーン (${gp.milestoneDone}/${gp.milestoneTotal})`
+          : `期間進捗`;
+
+        const progWrap = document.createElement('div');
+        progWrap.className = 'goal-prog-bar';
+        progWrap.innerHTML = `
+          <div class="goal-prog-meta"><span>${label}</span><strong class="num">${pct}%</strong></div>
+          <div class="goal-prog-track"><div class="goal-prog-fill" style="width:${pct}%"></div></div>
+        `;
+        card.appendChild(progWrap);
+      }
+
+      if (Array.isArray(g.milestones) && g.milestones.length > 0) {
+        const msWrap = document.createElement('div');
+        msWrap.className = 'goal-ms-wrap';
+        g.milestones.forEach((ms) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = `ms-chip${ms.done ? ' done' : ''}`;
+          chip.textContent = `${ms.done ? '✓ ' : '○ '}${ms.text}`;
+          chip.addEventListener('click', () => {
+            ms.done = !ms.done;
+            if (ms.done) playCheckSound();
+            saveState();
+            renderGoalsTab();
+            renderHeroAndStats(false);
+          });
+          msWrap.appendChild(chip);
+        });
+        card.appendChild(msWrap);
+      }
+
+      const foot = document.createElement('div');
+      foot.className = 'goal-card-foot';
+
+      if (!isActive) {
+        const setMainBtn = document.createElement('button');
+        setMainBtn.type = 'button';
+        setMainBtn.className = 'btn-dark-xs';
+        setMainBtn.textContent = 'メイン目標にする';
+        setMainBtn.addEventListener('click', () => {
+          state.activeGoalId = g.id;
+          saveState();
+          renderGoalsTab();
+          renderHeroAndStats(false);
+          showToast('メイン目標を切り替えました');
+        });
+        foot.appendChild(setMainBtn);
+      }
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'btn-prism-xs';
+      editBtn.textContent = '編集';
+      editBtn.addEventListener('click', () => openGoalModal('edit', g.id));
+      foot.appendChild(editBtn);
+
+      card.appendChild(foot);
+      dom.goalsStack.appendChild(card);
+    });
+  }
+
+  // ---- LOG TAB ----
+  function renderCalendar() {
+    dom.calendarMonthLabel.textContent = `${calendarYear}年 ${calendarMonth + 1}月`;
+    dom.calendarGrid.innerHTML = '';
+
+    const firstDay = new Date(calendarYear, calendarMonth, 1).getDay();
+    const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+      const blank = document.createElement('div');
+      blank.className = 'cal-cell is-blank';
+      dom.calendarGrid.appendChild(blank);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dk = `${calendarYear}-${String(calendarMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const savedDay = state.days[dk];
+      const prog = savedDay ? E.getDayProgress(savedDay.items) : { level: 0, completedCount: 0, totalFilled: 0, percent: 0 };
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `cal-cell level-${prog.level}`;
+      if (dk === todayKey) btn.classList.add('is-today');
+      if (dk === selectedDateKey) btn.classList.add('is-selected');
+      if (dk > todayKey) btn.classList.add('is-future');
+
+      btn.textContent = String(day);
+      btn.title = prog.totalFilled > 0
+        ? `${E.formatShortJapaneseDate(dk)}: ${prog.completedCount}/${prog.totalFilled} (${prog.percent}%)`
+        : `${E.formatShortJapaneseDate(dk)}: 記録なし`;
+
+      btn.addEventListener('click', () => selectDate(dk, true));
+      dom.calendarGrid.appendChild(btn);
+    }
+  }
+
+  function renderHeatmap() {
+    dom.heatmapGrid.innerHTML = '';
+    let activeDays = 0;
+    for (let offset = 83; offset >= 0; offset--) {
+      const dk = E.shiftDateKey(todayKey, -offset);
+      const savedDay = state.days[dk];
+      const prog = savedDay ? E.getDayProgress(savedDay.items) : { level: 0, completedCount: 0, totalFilled: 0, percent: 0 };
+      if (prog.completedCount > 0) activeDays++;
+
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = `heat-cell level-${prog.level}${dk === selectedDateKey ? ' is-selected' : ''}`;
+      cell.title = prog.totalFilled > 0
+        ? `${E.formatJapaneseDate(dk)}: ${prog.completedCount}/${prog.totalFilled} (${prog.percent}%)`
+        : `${E.formatJapaneseDate(dk)}: 記録なし`;
+      cell.addEventListener('click', () => selectDate(dk, true));
+      dom.heatmapGrid.appendChild(cell);
+    }
+    dom.heatmapSummary.textContent = `${activeDays}日実践`;
+  }
+
+  function renderLogTab() {
+    renderHeroAndStats(false);
+    renderCalendar();
+    renderHeatmap();
+  }
+
+  function renderAll() {
+    applyAccentAndAudio();
+    renderTodayView(false);
+    renderFocusMissionOptions();
+    renderTimer();
+    if (activeTab === 'goals') renderGoalsTab();
+    if (activeTab === 'log') renderLogTab();
+  }
+
+  // ---- Item Bottom Sheet ----
+  function syncSheetCategoryUI() {
+    dom.sheetCatBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.catOpt === sheetSelectedCat);
+    });
+  }
+
+  function syncSheetScopeUI() {
+    dom.sheetScopeBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.scopeOpt === sheetSelectedScope);
+    });
+  }
+
+  function openItemSheet(itemId, createScope) {
+    const isPast = selectedDateKey < todayKey;
+    const dayRecord = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
+
+    if (itemId) {
+      const idx = dayRecord.items.findIndex((it) => it.id === itemId);
+      if (idx === -1) return;
+      const item = dayRecord.items[idx];
+      editingItemId = item.id;
+      sheetCreatingScope = null;
+
+      dom.itemSheetKicker.textContent = `SLOT ${String(idx + 1).padStart(2, '0')}`;
+      dom.itemSheetTitle.textContent = item.title.trim() ? '規律を編集' : `スロット ${idx + 1} に規律をセット`;
+      dom.sheetItemTitle.value = item.title || '';
+      dom.sheetItemNote.value = item.note || '';
+      sheetSelectedCat = item.category || 'none';
+      sheetSelectedScope = item.scope === 'once' ? 'once' : 'daily';
+
+      dom.sheetScopeField.classList.toggle('hidden', isPast);
+      dom.sheetOrderRow.classList.remove('hidden');
+      dom.sheetMoveUpBtn.disabled = idx === 0;
+      dom.sheetMoveDownBtn.disabled = idx === dayRecord.items.length - 1;
+      dom.sheetDeleteBtn.classList.remove('hidden');
+
+      const hasNextSlot = idx + 1 < dayRecord.items.length;
+      dom.sheetSaveNextBtn.classList.toggle('hidden', !hasNextSlot);
+    } else {
+      editingItemId = null;
+      sheetCreatingScope = createScope === 'once' ? 'once' : 'daily';
+      dom.itemSheetKicker.textContent = sheetCreatingScope === 'once' ? 'ONE-DAY MISSION' : 'NEW DAILY DISCIPLINE';
+      dom.itemSheetTitle.textContent = sheetCreatingScope === 'once' ? '今日だけの項目を追加' : '新しい毎日の規律を追加';
+      dom.sheetItemTitle.value = '';
+      dom.sheetItemNote.value = '';
+      sheetSelectedCat = 'none';
+      sheetSelectedScope = sheetCreatingScope;
+
+      dom.sheetScopeField.classList.toggle('hidden', isPast);
+      dom.sheetOrderRow.classList.add('hidden');
+      dom.sheetDeleteBtn.classList.add('hidden');
+      dom.sheetSaveNextBtn.classList.add('hidden');
+    }
+
+    syncSheetCategoryUI();
+    syncSheetScopeUI();
+    dom.itemSheet.classList.remove('hidden');
+    requestAnimationFrame(() => dom.sheetItemTitle.focus());
+  }
+
+  function closeItemSheet() {
+    dom.itemSheet.classList.add('hidden');
+    editingItemId = null;
+    sheetCreatingScope = null;
+  }
+
+  function commitItemSheet(advanceToNext) {
+    const title = dom.sheetItemTitle.value.trim();
+    const note = dom.sheetItemNote.value.trim();
+    const isPast = selectedDateKey < todayKey;
+
+    if (!title && !editingItemId) {
+      dom.sheetItemTitle.focus();
+      showToast('やるべきことを入力してください', { duration: 2200 });
+      return;
+    }
+
+    let nextSlotId = null;
+
+    if (editingItemId) {
+      const beforeDay = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
+      const curIdx = beforeDay.items.findIndex((it) => it.id === editingItemId);
+      const curItem = curIdx !== -1 ? beforeDay.items[curIdx] : null;
+
+      E.updateItemField(state, selectedDateKey, editingItemId, {
+        title,
+        note,
+        category: sheetSelectedCat,
+      }, todayKey);
+
+      if (!isPast && curItem && curItem.scope !== sheetSelectedScope) {
+        E.toggleItemScope(state, selectedDateKey, editingItemId, todayKey);
+      }
+
+      if (advanceToNext && curIdx !== -1) {
+        const afterDay = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
+        if (curIdx + 1 < afterDay.items.length) {
+          nextSlotId = afterDay.items[curIdx + 1].id;
+        }
+      }
+    } else {
+      const scopeToUse = isPast ? 'once' : sheetSelectedScope;
+      const newId = E.addItem(state, selectedDateKey, scopeToUse, todayKey);
+      if (!newId) {
+        showToast(`毎日の項目は最大 ${E.MAX_DAILY_ITEMS} 個までです`);
+        return;
+      }
+      E.updateItemField(state, selectedDateKey, newId, {
+        title,
+        note,
+        category: sheetSelectedCat,
+      }, todayKey);
+    }
+
+    saveState();
+    renderAll();
+
+    if (nextSlotId) {
+      openItemSheet(nextSlotId, null);
+    } else {
+      closeItemSheet();
+    }
+  }
+
+  // ---- Goal Sheet ----
+  function createMilestoneEditorRow(ms) {
+    const row = document.createElement('div');
+    row.className = 'milestone-editor-row';
+    row.dataset.msId = ms.id || E.createId('ms');
+    row.dataset.msDone = ms.done ? 'true' : 'false';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = ms.text || '';
+    input.maxLength = 80;
+    input.placeholder = '例：1ヶ月目に体脂肪率-2%';
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'header-icon-btn';
+    removeBtn.textContent = '✕';
+    removeBtn.addEventListener('click', () => row.remove());
+
+    row.appendChild(input);
+    row.appendChild(removeBtn);
+    return row;
+  }
+
+  function openGoalModal(mode, targetGoalId) {
+    if (mode === 'new') {
+      editingGoalId = null;
+      dom.goalModalTitle.textContent = '新しい目標を追加';
+      dom.goalTitleInput.value = '';
+      dom.goalWhyInput.value = '';
+      dom.goalStartInput.value = todayKey;
+      dom.goalTargetInput.value = '';
+      dom.milestoneEditorList.innerHTML = '';
+      dom.deleteGoalBtn.classList.add('hidden');
+    } else {
+      const g = (targetGoalId && state.goals.find((x) => x.id === targetGoalId)) || getActiveGoal();
+      editingGoalId = g.id;
+      dom.goalModalTitle.textContent = '目標を編集';
+      dom.goalTitleInput.value = g.title || '';
+      dom.goalWhyInput.value = g.why || '';
+      dom.goalStartInput.value = g.startDate || todayKey;
+      dom.goalTargetInput.value = g.targetDate || '';
+      dom.milestoneEditorList.innerHTML = '';
+      (g.milestones || []).forEach((ms) => {
+        dom.milestoneEditorList.appendChild(createMilestoneEditorRow(ms));
+      });
+      dom.deleteGoalBtn.classList.toggle('hidden', state.goals.length <= 1);
+    }
+    dom.goalModal.classList.remove('hidden');
+    requestAnimationFrame(() => dom.goalTitleInput.focus());
+  }
+
+  function closeGoalModal() {
+    dom.goalModal.classList.add('hidden');
+  }
+
+  // ---- Slot Count Change ----
+  function handleCountChange(newCount) {
+    const clamped = Math.max(E.MIN_DAILY_ITEMS, Math.min(E.MAX_DAILY_ITEMS, Math.floor(Number(newCount) || E.MIN_DAILY_ITEMS)));
+    const snapshot = E.cloneState(state);
+    const { removedItems } = E.setDailyItemCount(state, selectedDateKey, clamped, todayKey);
+    saveState();
+    renderAll();
+
+    const removedFilled = removedItems.filter((it) => it.title && it.title.trim());
+    if (removedFilled.length > 0) {
+      showToast(`項目数を ${clamped} に変更しました（${removedFilled.length}件削除）`, { undoState: snapshot });
+    }
+  }
+
+  function applySampleRoutine() {
+    const snapshot = E.cloneState(state);
+    const isPast = selectedDateKey < todayKey;
+    const sampleItems = E.SAMPLE_ROUTINE.map((s) => E.createEmptyRoutineItem(s));
+
+    if (!isPast) {
+      const hasAnyFilled = state.routine.some((r) => r.title.trim().length > 0);
+      if (hasAnyFilled) {
+        state.routine.push(...sampleItems);
+      } else {
+        state.routine = sampleItems;
+      }
+      state.days[selectedDateKey] = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
+    } else {
+      const day = E.ensureMaterializedDay(state, selectedDateKey, todayKey);
+      day.items = sampleItems.map((rt) => E.createDayItemFromRoutine(rt, false));
+    }
+
+    saveState();
+    renderAll();
+    showToast('SGIR流の規律テンプレートをセットしました', { undoState: snapshot });
+  }
+
+  // ---- Event Wiring ----
+  dom.navTabs.forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.navTab));
+  });
+
+  dom.fabAddBtn.addEventListener('click', () => {
+    if (activeTab === 'goals') {
+      openGoalModal('new');
+    } else {
+      if (activeTab !== 'today') switchTab('today');
+      openItemSheet(null, 'daily');
+    }
+  });
+
+  dom.headerStreakPill.addEventListener('click', () => switchTab('log'));
+  dom.heroGoalTrigger.addEventListener('click', () => openGoalModal('edit'));
+
+  dom.soundToggleBtn.addEventListener('click', () => {
+    state.soundEnabled = !state.soundEnabled;
+    saveState();
+    applyAccentAndAudio();
+    if (state.soundEnabled) playCheckSound();
+    showToast(state.soundEnabled ? 'サウンド ON' : 'サウンド OFF', { duration: 1800 });
+  });
+
+  dom.accentBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.theme = btn.dataset.accentOpt;
+      saveState();
+      applyAccentAndAudio();
+    });
+  });
+
+  // Date & Slot controls
+  dom.prevDayBtn.addEventListener('click', () => selectDate(E.shiftDateKey(selectedDateKey, -1), false));
+  dom.nextDayBtn.addEventListener('click', () => selectDate(E.shiftDateKey(selectedDateKey, 1), false));
+  dom.jumpTodayBtn.addEventListener('click', () => selectDate(todayKey, false));
+
+  dom.countDecBtn.addEventListener('click', () => handleCountChange((Number(dom.itemCountInput.value) || 1) - 1));
+  dom.countIncBtn.addEventListener('click', () => handleCountChange((Number(dom.itemCountInput.value) || 1) + 1));
+  dom.itemCountInput.addEventListener('change', () => handleCountChange(dom.itemCountInput.value));
+  dom.presetChips.forEach((chip) => {
+    chip.addEventListener('click', () => handleCountChange(Number(chip.dataset.presetCount)));
+  });
+
+  dom.addDailyItemBtn.addEventListener('click', () => openItemSheet(null, 'daily'));
+  dom.addTodayOnlyBtn.addEventListener('click', () => openItemSheet(null, 'once'));
+  dom.fillSampleBtn.addEventListener('click', applySampleRoutine);
+
+  // Debrief
+  dom.ratingBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const day = E.ensureMaterializedDay(state, selectedDateKey, todayKey);
+      day.rating = day.rating === btn.dataset.rating ? '' : btn.dataset.rating;
+      saveState();
+      renderDebrief();
+      dom.reflectionSaveStatus.textContent = 'SAVED';
+      dom.reflectionSaveStatus.classList.add('saved');
+    });
+  });
+
+  dom.reflectionNote.addEventListener('input', () => {
+    const day = E.ensureMaterializedDay(state, selectedDateKey, todayKey);
+    day.reflection = dom.reflectionNote.value;
+    saveState();
+    dom.reflectionSaveStatus.textContent = 'SAVED';
+    dom.reflectionSaveStatus.classList.add('saved');
+  });
+
+  // Focus Timer
+  dom.timerStartBtn.addEventListener('click', toggleTimer);
+  dom.timerResetBtn.addEventListener('click', () => {
+    stopTimerInterval();
+    timerRemainingSec = timerDurationSec;
+    renderTimer();
+  });
+  dom.timerPresetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setTimerMinutes(Number(btn.dataset.timerMin) || 25));
+  });
+
+  // Goals Tab & Sheet
+  dom.addGoalBtn.addEventListener('click', () => openGoalModal('new'));
+  dom.goalModalClose.addEventListener('click', closeGoalModal);
+  dom.goalCancelBtn.addEventListener('click', closeGoalModal);
+  dom.goalModal.addEventListener('click', (ev) => {
+    if (ev.target === dom.goalModal) closeGoalModal();
+  });
+
+  dom.addMilestoneBtn.addEventListener('click', () => {
+    const row = createMilestoneEditorRow({ text: '', done: false });
+    dom.milestoneEditorList.appendChild(row);
+    row.querySelector('input').focus();
+  });
+
+  dom.goalForm.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const title = dom.goalTitleInput.value.trim();
+    if (!title) return;
+
+    const milestones = Array.from(dom.milestoneEditorList.querySelectorAll('.milestone-editor-row'))
+      .map((row) => ({
+        id: row.dataset.msId,
+        text: row.querySelector('input').value.trim(),
+        done: row.dataset.msDone === 'true',
+      }))
+      .filter((m) => m.text.length > 0);
+
+    const payload = {
+      title,
+      why: dom.goalWhyInput.value.trim(),
+      startDate: dom.goalStartInput.value || todayKey,
+      targetDate: dom.goalTargetInput.value || '',
+      milestones,
+    };
+
+    if (editingGoalId) {
+      const target = state.goals.find((g) => g.id === editingGoalId);
+      if (target) Object.assign(target, payload);
+    } else {
+      const newGoal = { id: E.createId('goal'), ...payload };
+      state.goals.push(newGoal);
+      state.activeGoalId = newGoal.id;
+    }
+
+    saveState();
+    closeGoalModal();
+    renderAll();
+    showToast('目標を確定しました');
+  });
+
+  dom.deleteGoalBtn.addEventListener('click', () => {
+    if (state.goals.length <= 1 || !editingGoalId) return;
+    if (!window.confirm('この目標を削除しますか？')) return;
+    state.goals = state.goals.filter((g) => g.id !== editingGoalId);
+    state.activeGoalId = state.goals[0].id;
+    saveState();
+    closeGoalModal();
+    renderAll();
+    showToast('目標を削除しました');
+  });
+
+  // Item Sheet events
+  dom.itemSheetClose.addEventListener('click', closeItemSheet);
+  dom.itemSheet.addEventListener('click', (ev) => {
+    if (ev.target === dom.itemSheet) closeItemSheet();
+  });
+
+  dom.sheetCatBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sheetSelectedCat = btn.dataset.catOpt;
+      syncSheetCategoryUI();
+    });
+  });
+
+  dom.sheetScopeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sheetSelectedScope = btn.dataset.scopeOpt;
+      syncSheetScopeUI();
+    });
+  });
+
+  dom.itemSheetForm.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    commitItemSheet(false);
+  });
+
+  dom.sheetSaveNextBtn.addEventListener('click', () => commitItemSheet(true));
+
+  dom.sheetMoveUpBtn.addEventListener('click', () => {
+    if (!editingItemId) return;
+    const rec = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
+    const idx = rec.items.findIndex((it) => it.id === editingItemId);
+    if (idx > 0 && E.reorderItems(state, selectedDateKey, idx, idx - 1, todayKey)) {
+      saveState();
+      renderAll();
+      openItemSheet(editingItemId, null);
+    }
+  });
+
+  dom.sheetMoveDownBtn.addEventListener('click', () => {
+    if (!editingItemId) return;
+    const rec = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
+    const idx = rec.items.findIndex((it) => it.id === editingItemId);
+    if (idx !== -1 && idx + 1 < rec.items.length && E.reorderItems(state, selectedDateKey, idx, idx + 1, todayKey)) {
+      saveState();
+      renderAll();
+      openItemSheet(editingItemId, null);
+    }
+  });
+
+  dom.sheetDeleteBtn.addEventListener('click', () => {
+    if (!editingItemId) return;
+    const snapshot = E.cloneState(state);
+    const removed = E.removeItem(state, selectedDateKey, editingItemId, todayKey);
+    saveState();
+    closeItemSheet();
+    renderAll();
+    if (removed) {
+      showToast(removed.title.trim() ? `「${removed.title.trim()}」を削除しました` : 'スロットを削除しました', {
+        undoState: snapshot,
+      });
+    }
+  });
+
+  // Calendar nav
+  dom.calPrevMonthBtn.addEventListener('click', () => {
+    calendarMonth--;
+    if (calendarMonth < 0) {
+      calendarMonth = 11;
+      calendarYear--;
+    }
+    renderLogTab();
+  });
+
+  dom.calNextMonthBtn.addEventListener('click', () => {
+    calendarMonth++;
+    if (calendarMonth > 11) {
+      calendarMonth = 0;
+      calendarYear++;
+    }
+    renderLogTab();
+  });
+
+  // Settings Sheet
+  dom.settingsOpenBtn.addEventListener('click', () => dom.settingsModal.classList.remove('hidden'));
+  dom.settingsModalClose.addEventListener('click', () => dom.settingsModal.classList.add('hidden'));
+  dom.settingsModal.addEventListener('click', (ev) => {
+    if (ev.target === dom.settingsModal) dom.settingsModal.classList.add('hidden');
+  });
+
+  dom.exportDataBtn.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ritsu-backup-${todayKey}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('バックアップを保存しました');
+  });
+
+  dom.importDataInput.addEventListener('change', (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        state = E.normalizeState(JSON.parse(String(reader.result)), todayKey);
+        saveState();
+        dom.settingsModal.classList.add('hidden');
+        renderAll();
+        showToast('バックアップから復元しました');
+      } catch {
+        showToast('JSONファイルの読み込みに失敗しました');
+      } finally {
+        dom.importDataInput.value = '';
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  dom.settingsLoadSampleBtn.addEventListener('click', () => {
+    dom.settingsModal.classList.add('hidden');
+    applySampleRoutine();
+  });
+
+  dom.resetAllDataBtn.addEventListener('click', () => {
+    if (!window.confirm('すべての目標と毎日の記録を初期化しますか？')) return;
+    state = E.createDefaultState(todayKey);
+    saveState();
+    selectedDateKey = todayKey;
+    dom.settingsModal.classList.add('hidden');
+    renderAll();
+    showToast('データを初期化しました');
+  });
+
+  // Undo Toast
+  dom.toastActionBtn.addEventListener('click', () => {
+    if (!undoSnapshot) return;
+    state = undoSnapshot;
+    undoSnapshot = null;
+    saveState();
+    dom.toast.classList.add('hidden');
+    renderAll();
+  });
+
+  // Escape closes any open bottom sheet
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') {
+      closeItemSheet();
+      closeGoalModal();
+      dom.settingsModal.classList.add('hidden');
+    }
+  });
+
+  // Midnight rollover sync
+  window.addEventListener('focus', () => {
+    const freshToday = E.toDateKey(new Date());
+    if (freshToday !== todayKey) {
+      const wasToday = selectedDateKey === todayKey;
+      todayKey = freshToday;
+      if (wasToday) selectDate(todayKey, false);
+      else renderAll();
+    }
+  });
+
+  saveState();
+  updateStatusClock();
+  setInterval(updateStatusClock, 15000);
+  const initialRec = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
+  lastWasPerfectForDate[selectedDateKey] = E.getDayProgress(initialRec.items).isPerfect;
+  renderAll();
+})();
+
+  </script>
+</body>
+</html>
