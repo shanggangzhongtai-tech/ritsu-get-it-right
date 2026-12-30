@@ -1591,6 +1591,291 @@ body {
   line-height: 1.6;
 }
 
+/* FOCUS 2-Mode Switcher & MAX +10 Overdrive UI */
+.focus-mode-seg {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 11px;
+}
+
+.focus-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  transition: all 0.16s ease;
+}
+
+.focus-mode-btn.active {
+  background: linear-gradient(135deg, var(--pri), var(--pri-2));
+  color: #040812;
+  box-shadow: 0 4px 16px var(--pri-glow);
+}
+
+.mode-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.focus-mode-btn.active .mode-badge-dot {
+  background: #040812;
+  box-shadow: none;
+}
+
+.phase-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 11px;
+}
+
+.phase-node {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.phase-node.active {
+  border-color: var(--pri-border);
+  background: var(--pri-dim);
+  color: var(--text-primary);
+}
+
+.phase-node.is-overdrive {
+  border-color: var(--gold-border);
+  background: var(--gold-dim);
+  color: var(--gold-bright);
+  box-shadow: 0 0 18px var(--gold-glow);
+}
+
+.phase-node.is-done {
+  border-color: var(--exec-border);
+  color: var(--exec);
+}
+
+.phase-num {
+  font-size: 10px;
+  font-weight: 900;
+  opacity: 0.85;
+}
+
+.phase-arrow {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.focus-dial-card.is-overdrive {
+  border-color: var(--gold-border);
+  background:
+    radial-gradient(250px circle at 50% 35%, rgba(251, 191, 36, 0.2), transparent 65%),
+    linear-gradient(155deg, rgba(38, 28, 18, 0.92) 0%, rgba(14, 12, 18, 0.96) 100%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.68), 0 0 40px rgba(251, 191, 36, 0.24);
+}
+
+.focus-dial-card.is-overdrive .focus-dial-progress {
+  stroke: url(#hud-ring-gold);
+  filter: drop-shadow(0 0 14px var(--gold-glow));
+}
+
+.focus-dial-card.is-overdrive .focus-dial-kicker {
+  color: var(--gold);
+}
+
+.focus-dial-card.is-overdrive .focus-clock {
+  background: linear-gradient(180deg, #fef9c3 15%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.focus-sub-readout {
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+
+.extra-preset-label {
+  width: 100%;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+#extra-presets-row {
+  flex-wrap: wrap;
+}
+
+.btn-overdrive {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  color: #140d03;
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 28px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-overdrive:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.btn-overdrive:active {
+  transform: scale(0.98);
+}
+
+.overdrive-bolt {
+  font-size: 15px;
+}
+
+.live-status-pill.is-overdrive {
+  background: var(--gold-dim);
+  border-color: var(--gold-border);
+  color: var(--gold);
+  box-shadow: 0 0 16px var(--gold-glow);
+}
+
+.focus-clear-banner {
+  margin-top: 14px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--gold-dim), rgba(15, 22, 38, 0.92));
+  border: 1px solid var(--gold-border);
+  text-align: left;
+}
+
+.focus-clear-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--gold-bright);
+}
+
+.focus-clear-detail {
+  margin: 4px 0 10px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.focus-clear-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.focus-log-card {
+  margin-bottom: 0;
+}
+
+.focus-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.focus-log-empty {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 6px 2px;
+}
+
+.focus-log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+}
+
+.focus-log-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.focus-log-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.focus-log-badge {
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  background: var(--pri-dim);
+  color: var(--pri);
+}
+
+.focus-log-badge.is-max {
+  background: var(--gold-dim);
+  color: var(--gold);
+}
+
+.focus-log-mission {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.focus-log-sub {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.focus-log-total {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--exec);
+  flex-shrink: 0;
+}
+
 /* ==================== TAB 3: GOALS ==================== */
 .goals-stack {
   display: flex;
@@ -2418,9 +2703,33 @@ body {
             <span class="live-status-pill" id="timer-status-pill">STANDBY</span>
           </div>
 
+          <!-- 2-Mode Switcher: Standard Timer vs MAX +10 Limit Break -->
+          <div class="focus-mode-seg" role="tablist" aria-label="集中モード切替">
+            <button type="button" class="focus-mode-btn active" data-focus-mode="max_plus" role="tab" aria-selected="true">
+              <span class="mode-badge-dot"></span>
+              <span>MAX +10 限界突破</span>
+            </button>
+            <button type="button" class="focus-mode-btn" data-focus-mode="timer" role="tab" aria-selected="false">
+              <span>TIMER タイマー</span>
+            </button>
+          </div>
+
           <div class="focus-target-card">
             <span class="micro-label">LOCKED MISSION</span>
             <select id="focus-mission-select" class="focus-select" aria-label="集中する項目を選択"></select>
+          </div>
+
+          <!-- Phase Stepper (Visible in MAX +10 mode) -->
+          <div class="phase-strip" id="max-phase-strip">
+            <div class="phase-node active" id="phase-node-1">
+              <span class="phase-num">01</span>
+              <span class="phase-txt">限界まで計測</span>
+            </div>
+            <span class="phase-arrow" aria-hidden="true">→</span>
+            <div class="phase-node" id="phase-node-2">
+              <span class="phase-num">02</span>
+              <span class="phase-txt" id="phase-node-2-label">さらに +10分 追い込み</span>
+            </div>
           </div>
 
           <div class="focus-dial-card" id="timer-card">
@@ -2431,27 +2740,61 @@ body {
                 <circle class="focus-dial-progress" id="timer-ring-fg" cx="110" cy="110" r="86"/>
               </svg>
               <div class="focus-dial-center">
-                <span class="focus-dial-kicker" id="timer-status-text">NO DISTRACTIONS</span>
-                <div class="focus-clock num" id="timer-clock">25:00</div>
+                <span class="focus-dial-kicker" id="timer-status-text">PHASE 1 // MAX RUN</span>
+                <div class="focus-clock num" id="timer-clock">00:00</div>
+                <span class="focus-sub-readout num hidden" id="timer-sub-readout"></span>
               </div>
             </div>
 
-            <div class="focus-preset-row">
+            <!-- Standard Timer Presets (TIMER mode) -->
+            <div class="focus-preset-row hidden" id="timer-presets-row">
               <button type="button" class="preset-pill" data-timer-min="15">15m</button>
               <button type="button" class="preset-pill active" data-timer-min="25">25m</button>
               <button type="button" class="preset-pill" data-timer-min="50">50m</button>
               <button type="button" class="preset-pill" data-timer-min="60">60m</button>
             </div>
 
+            <!-- Extra Push Presets (MAX +10 mode) -->
+            <div class="focus-preset-row" id="extra-presets-row">
+              <span class="extra-preset-label">限界後の追い込み</span>
+              <button type="button" class="preset-pill" data-extra-min="5">+5m</button>
+              <button type="button" class="preset-pill active" data-extra-min="10">+10m</button>
+              <button type="button" class="preset-pill" data-extra-min="15">+15m</button>
+              <button type="button" class="preset-pill" data-extra-min="20">+20m</button>
+            </div>
+
+            <!-- Overdrive Trigger Button (Shown during MAX RUN once started) -->
+            <button type="button" class="btn-overdrive hidden" id="overdrive-trigger-btn">
+              <span class="overdrive-bolt">⚡</span>
+              <span id="overdrive-btn-label">限界到達 → +10分 追い込む</span>
+            </button>
+
             <div class="focus-btn-row">
-              <button type="button" class="btn-prism" id="timer-start-btn">START SPRINT</button>
+              <button type="button" class="btn-prism" id="timer-start-btn">START MAX</button>
               <button type="button" class="btn-dark-outline" id="timer-reset-btn">RESET</button>
+            </div>
+
+            <!-- Completion Action Banner -->
+            <div class="focus-clear-banner hidden" id="focus-clear-banner">
+              <div class="focus-clear-title" id="focus-clear-title">限界突破 完了！</div>
+              <p class="focus-clear-detail num" id="focus-clear-detail"></p>
+              <div class="focus-clear-actions">
+                <button type="button" class="btn-prism-xs hidden" id="focus-complete-mission-btn">この規律を完了にする</button>
+                <button type="button" class="btn-dark-xs" id="focus-break-10-btn">10分休憩タイマー</button>
+              </div>
             </div>
           </div>
 
-          <div class="focus-code-card">
-            <span class="micro-label">IRON CODE</span>
-            <p class="focus-code-text">通知を断ち、視線を一点に絞れ。タイマーがゼロになるまで、選んだ1項目だけを完遂せよ。</p>
+          <!-- Today's Focus Log -->
+          <div class="surface-card focus-log-card">
+            <div class="surface-head">
+              <div>
+                <span class="micro-label">TODAY'S FOCUS LOG</span>
+                <h3 class="card-h3">今日の集中記録</h3>
+              </div>
+              <span class="matrix-badge num" id="focus-today-summary">累計 0分</span>
+            </div>
+            <ul class="focus-log-list" id="focus-log-list"></ul>
           </div>
         </section>
 
@@ -2955,6 +3298,7 @@ body {
           items: routine.map((rt) => createDayItemFromRoutine(rt, false)),
           rating: '',
           reflection: '',
+          focusLogs: [],
         },
       },
     };
@@ -3022,6 +3366,19 @@ body {
             : [],
           rating: ['great', 'good', 'retry'].includes(rec.rating) ? rec.rating : '',
           reflection: typeof rec.reflection === 'string' ? rec.reflection : '',
+          focusLogs: Array.isArray(rec.focusLogs)
+            ? rec.focusLogs
+                .filter((log) => log && typeof log === 'object')
+                .map((log) => ({
+                  id: typeof log.id === 'string' && log.id ? log.id : createId('fl'),
+                  mode: log.mode === 'max_plus' ? 'max_plus' : 'timer',
+                  missionTitle: typeof log.missionTitle === 'string' ? log.missionTitle : '',
+                  baseSeconds: Math.max(0, Math.floor(Number(log.baseSeconds) || 0)),
+                  extraSeconds: Math.max(0, Math.floor(Number(log.extraSeconds) || 0)),
+                  totalSeconds: Math.max(0, Math.floor(Number(log.totalSeconds) || 0)),
+                  finishedAt: typeof log.finishedAt === 'string' ? log.finishedAt : '',
+                }))
+            : [],
         };
       }
     }
@@ -3046,6 +3403,7 @@ body {
         items: state.routine.map((rt) => createDayItemFromRoutine(rt, false)),
         rating: '',
         reflection: '',
+        focusLogs: [],
         _isVirtual: true,
       };
     }
@@ -3082,6 +3440,7 @@ body {
       items: [...syncedDaily, ...onceItems],
       rating: existing ? existing.rating : '',
       reflection: existing ? existing.reflection : '',
+      focusLogs: existing && Array.isArray(existing.focusLogs) ? existing.focusLogs : [],
     };
   }
 
@@ -3092,12 +3451,44 @@ body {
         items: record.items,
         rating: record.rating,
         reflection: record.reflection,
+        focusLogs: [],
       };
       state.days[dateKey] = clean;
       return clean;
     }
     state.days[dateKey] = record;
     return record;
+  }
+
+  function addFocusLog(state, dateKey, entry, todayKey) {
+    const day = ensureMaterializedDay(state, dateKey, todayKey);
+    if (!Array.isArray(day.focusLogs)) day.focusLogs = [];
+    const baseSeconds = Math.max(0, Math.floor(Number(entry.baseSeconds) || 0));
+    const extraSeconds = Math.max(0, Math.floor(Number(entry.extraSeconds) || 0));
+    const totalSeconds = Math.max(baseSeconds + extraSeconds, Math.floor(Number(entry.totalSeconds) || 0));
+    const log = {
+      id: createId('fl'),
+      mode: entry.mode === 'max_plus' ? 'max_plus' : 'timer',
+      missionTitle: typeof entry.missionTitle === 'string' ? entry.missionTitle : '',
+      baseSeconds,
+      extraSeconds,
+      totalSeconds,
+      finishedAt: entry.finishedAt || new Date().toISOString(),
+    };
+    day.focusLogs.unshift(log);
+    return log;
+  }
+
+  function getFocusSummary(dayRecord) {
+    const logs = dayRecord && Array.isArray(dayRecord.focusLogs) ? dayRecord.focusLogs : [];
+    const totalSeconds = logs.reduce((acc, l) => acc + (Number(l.totalSeconds) || 0), 0);
+    const maxPlusCount = logs.filter((l) => l.mode === 'max_plus').length;
+    return {
+      sessionCount: logs.length,
+      maxPlusCount,
+      totalSeconds,
+      totalMinutes: Math.round(totalSeconds / 60),
+    };
   }
 
   function getDayProgress(items) {
@@ -3500,6 +3891,8 @@ body {
     toggleItemScope,
     removeItem,
     reorderItems,
+    addFocusLog,
+    getFocusSummary,
     computeStats,
     computeDisciplineRank,
     getGoalProgress,
@@ -3549,10 +3942,16 @@ body {
   let lastWasPerfectForDate = {};
   let justCheckedItemId = null;
 
-  // Focus Sprint Timer
+  // Focus Engine State (supports 'max_plus' Limit Break & 'timer' Countdown)
+  let focusMode = 'max_plus';       // 'max_plus' | 'timer'
+  let focusPhase = 'idle';          // 'idle' | 'max_run' | 'overdrive' | 'timer_run' | 'cleared'
+  let maxElapsedSec = 0;            // Stopwatch seconds achieved in Phase 1
+  let extraPushMinutes = 10;        // Default +10 min overdrive push
+  let extraRemainingSec = 10 * 60;
   let timerDurationSec = 25 * 60;
   let timerRemainingSec = 25 * 60;
   let timerIntervalId = null;
+  let lastClearedResult = null;
   let audioCtx = null;
 
   const dom = {
@@ -3614,14 +4013,32 @@ body {
 
     // Focus Tab
     timerStatusPill: document.getElementById('timer-status-pill'),
+    focusModeBtns: document.querySelectorAll('[data-focus-mode]'),
     focusMissionSelect: document.getElementById('focus-mission-select'),
+    maxPhaseStrip: document.getElementById('max-phase-strip'),
+    phaseNode1: document.getElementById('phase-node-1'),
+    phaseNode2: document.getElementById('phase-node-2'),
+    phaseNode2Label: document.getElementById('phase-node-2-label'),
     timerCard: document.getElementById('timer-card'),
     timerRingFg: document.getElementById('timer-ring-fg'),
     timerStatusText: document.getElementById('timer-status-text'),
     timerClock: document.getElementById('timer-clock'),
+    timerSubReadout: document.getElementById('timer-sub-readout'),
+    timerPresetsRow: document.getElementById('timer-presets-row'),
+    extraPresetsRow: document.getElementById('extra-presets-row'),
+    overdriveTriggerBtn: document.getElementById('overdrive-trigger-btn'),
+    overdriveBtnLabel: document.getElementById('overdrive-btn-label'),
     timerStartBtn: document.getElementById('timer-start-btn'),
     timerResetBtn: document.getElementById('timer-reset-btn'),
     timerPresetBtns: document.querySelectorAll('[data-timer-min]'),
+    extraPresetBtns: document.querySelectorAll('[data-extra-min]'),
+    focusClearBanner: document.getElementById('focus-clear-banner'),
+    focusClearTitle: document.getElementById('focus-clear-title'),
+    focusClearDetail: document.getElementById('focus-clear-detail'),
+    focusCompleteMissionBtn: document.getElementById('focus-complete-mission-btn'),
+    focusBreak10Btn: document.getElementById('focus-break-10-btn'),
+    focusTodaySummary: document.getElementById('focus-today-summary'),
+    focusLogList: document.getElementById('focus-log-list'),
 
     // Goals Tab
     addGoalBtn: document.getElementById('add-goal-btn'),
@@ -3701,7 +4118,13 @@ body {
   function updateIslandStatus(isPerfect) {
     if (!dom.islandText) return;
     if (timerIntervalId !== null) {
-      dom.islandText.textContent = `LOCKED IN ${formatClock(timerRemainingSec)}`;
+      if (focusPhase === 'overdrive') {
+        dom.islandText.textContent = `OVERDRIVE ${formatClock(extraRemainingSec)}`;
+      } else if (focusPhase === 'max_run') {
+        dom.islandText.textContent = `MAX RUN ${formatClock(maxElapsedSec)}`;
+      } else {
+        dom.islandText.textContent = `LOCKED IN ${formatClock(timerRemainingSec)}`;
+      }
     } else if (isPerfect) {
       dom.islandText.textContent = 'PERFECT DAY // 100%';
     } else {
@@ -3758,6 +4181,12 @@ body {
     playTone(783.99, 0.0, 0.24, 0.1, 'sine');
     playTone(1046.5, 0.18, 0.34, 0.11, 'sine');
     playTone(1046.5, 0.54, 0.44, 0.11, 'sine');
+  }
+
+  function playOverdriveIgniteSound() {
+    playTone(440.0, 0.0, 0.14, 0.09, 'sawtooth');
+    playTone(659.25, 0.07, 0.18, 0.09, 'triangle');
+    playTone(880.0, 0.14, 0.3, 0.11, 'sine');
   }
 
   // ---- State ----
@@ -3861,11 +4290,32 @@ body {
     }, 1300);
   }
 
-  // ---- Focus Sprint Timer ----
+  // ---- Focus Engine (MAX +10 Limit Break & Standard Timer) ----
   function formatClock(sec) {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
+    const safe = Math.max(0, Math.floor(sec));
+    const h = Math.floor(safe / 3600);
+    const m = Math.floor((safe % 3600) / 60);
+    const s = safe % 60;
+    if (h > 0) {
+      return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function formatDurationJa(sec) {
+    const safe = Math.max(0, Math.floor(sec));
+    const m = Math.floor(safe / 60);
+    const s = safe % 60;
+    if (m === 0) return `${s}秒`;
+    if (s === 0) return `${m}分`;
+    return `${m}分${s}秒`;
+  }
+
+  function getSelectedFocusMission() {
+    const id = dom.focusMissionSelect.value;
+    if (!id) return null;
+    const todayRec = E.getSyncedDayRecord(state, todayKey, todayKey);
+    return todayRec.items.find((it) => it.id === id) || null;
   }
 
   function renderFocusMissionOptions(preferredId) {
@@ -3897,32 +4347,152 @@ body {
     }
   }
 
-  function renderTimer() {
-    dom.timerClock.textContent = formatClock(timerRemainingSec);
-    const ratio = timerDurationSec > 0 ? timerRemainingSec / timerDurationSec : 0;
-    const offset = FOCUS_RING_CIRC * (1 - ratio);
-    dom.timerRingFg.style.strokeDasharray = String(FOCUS_RING_CIRC);
-    dom.timerRingFg.style.strokeDashoffset = String(offset);
+  function renderFocusLogCard() {
+    const todayRec = E.getSyncedDayRecord(state, todayKey, todayKey);
+    const summary = E.getFocusSummary(todayRec);
+    dom.focusTodaySummary.textContent = summary.maxPlusCount > 0
+      ? `累計 ${summary.totalMinutes}分 · 突破${summary.maxPlusCount}回`
+      : `累計 ${summary.totalMinutes}分`;
 
-    const isRunning = timerIntervalId !== null;
-    dom.timerCard.classList.toggle('is-running', isRunning);
-    dom.timerStatusPill.classList.toggle('is-live', isRunning);
-    dom.timerStatusPill.textContent = isRunning ? 'LOCKED IN' : (timerRemainingSec === 0 ? 'COMPLETE' : 'STANDBY');
-    dom.timerStartBtn.textContent = isRunning
-      ? 'PAUSE'
-      : (timerRemainingSec < timerDurationSec && timerRemainingSec > 0 ? 'RESUME' : 'START SPRINT');
-
-    if (isRunning) {
-      dom.timerStatusText.textContent = 'LOCKED IN — NO EXCUSES';
-      document.title = `[${formatClock(timerRemainingSec)}] RITSU OS`;
-    } else if (timerRemainingSec === 0) {
-      dom.timerStatusText.textContent = 'SPRINT CLEARED';
-      document.title = DEFAULT_DOC_TITLE;
-    } else {
-      dom.timerStatusText.textContent = 'NO DISTRACTIONS';
-      document.title = DEFAULT_DOC_TITLE;
+    dom.focusLogList.innerHTML = '';
+    const logs = Array.isArray(todayRec.focusLogs) ? todayRec.focusLogs : [];
+    if (logs.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'focus-log-empty';
+      li.textContent = 'まだ本日の集中ログはありません。まずは限界計測を始めよう。';
+      dom.focusLogList.appendChild(li);
+      return;
     }
 
+    logs.slice(0, 8).forEach((log) => {
+      const li = document.createElement('li');
+      li.className = 'focus-log-row';
+      const isMax = log.mode === 'max_plus';
+      const detail = isMax
+        ? `限界 ${formatClock(log.baseSeconds)} ＋ 追い込み ${formatClock(log.extraSeconds)}`
+        : `タイマー完走`;
+      li.innerHTML = `
+        <div class="focus-log-left">
+          <div class="focus-log-head">
+            <span class="focus-log-badge${isMax ? ' is-max' : ''}">${isMax ? 'MAX+' : 'TIMER'}</span>
+            <span class="focus-log-mission"></span>
+          </div>
+          <span class="focus-log-sub num">${detail}</span>
+        </div>
+        <strong class="focus-log-total num">${formatDurationJa(log.totalSeconds)}</strong>
+      `;
+      li.querySelector('.focus-log-mission').textContent = log.missionTitle || 'フリー集中';
+      dom.focusLogList.appendChild(li);
+    });
+  }
+
+  function renderTimer() {
+    const isRunning = timerIntervalId !== null;
+    const isMaxMode = focusMode === 'max_plus';
+
+    // Mode tabs & presets visibility
+    dom.focusModeBtns.forEach((btn) => {
+      const active = btn.dataset.focusMode === focusMode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    dom.maxPhaseStrip.classList.toggle('hidden', !isMaxMode);
+    dom.timerPresetsRow.classList.toggle('hidden', isMaxMode);
+    dom.extraPresetsRow.classList.toggle('hidden', !isMaxMode || focusPhase === 'overdrive');
+
+    dom.phaseNode2Label.textContent = `さらに +${extraPushMinutes}分 追い込み`;
+    dom.overdriveBtnLabel.textContent = `限界到達 → +${extraPushMinutes}分 追い込む`;
+
+    dom.extraPresetBtns.forEach((btn) => {
+      btn.classList.toggle('active', Number(btn.dataset.extraMin) === extraPushMinutes);
+    });
+
+    // Phase node highlight
+    dom.phaseNode1.classList.remove('active', 'is-done');
+    dom.phaseNode2.classList.remove('active', 'is-overdrive', 'is-done');
+
+    const isOverdrive = isMaxMode && focusPhase === 'overdrive';
+    dom.timerCard.classList.toggle('is-running', isRunning && !isOverdrive);
+    dom.timerCard.classList.toggle('is-overdrive', isOverdrive);
+    dom.timerStatusPill.classList.toggle('is-live', isRunning && !isOverdrive);
+    dom.timerStatusPill.classList.toggle('is-overdrive', isOverdrive);
+
+    dom.timerRingFg.style.strokeDasharray = String(FOCUS_RING_CIRC);
+
+    if (isMaxMode) {
+      if (focusPhase === 'overdrive') {
+        const totalExtra = extraPushMinutes * 60;
+        const ratio = totalExtra > 0 ? extraRemainingSec / totalExtra : 0;
+        dom.timerRingFg.style.strokeDashoffset = String(FOCUS_RING_CIRC * (1 - ratio));
+        dom.timerClock.textContent = formatClock(extraRemainingSec);
+        dom.timerStatusText.textContent = `PHASE 2 // OVERDRIVE +${extraPushMinutes}m`;
+        dom.timerSubReadout.textContent = `MAX ${formatClock(maxElapsedSec)} ＋ 追い込み中`;
+        dom.timerSubReadout.classList.remove('hidden');
+        dom.timerStatusPill.textContent = isRunning ? 'OVERDRIVE' : 'PAUSED';
+        dom.timerStartBtn.textContent = isRunning ? 'PAUSE' : 'RESUME';
+        dom.overdriveTriggerBtn.classList.add('hidden');
+        dom.phaseNode1.classList.add('is-done');
+        dom.phaseNode2.classList.add('is-overdrive');
+        document.title = isRunning ? `[⚡${formatClock(extraRemainingSec)}] RITSU OS` : DEFAULT_DOC_TITLE;
+      } else if (focusPhase === 'cleared' && lastClearedResult) {
+        dom.timerRingFg.style.strokeDashoffset = '0';
+        dom.timerClock.textContent = formatClock(lastClearedResult.totalSeconds);
+        dom.timerStatusText.textContent = 'LIMIT BROKEN // CLEARED';
+        dom.timerSubReadout.textContent = `MAX ${formatClock(lastClearedResult.baseSeconds)} + ${formatClock(lastClearedResult.extraSeconds)}`;
+        dom.timerSubReadout.classList.remove('hidden');
+        dom.timerStatusPill.textContent = 'CLEARED';
+        dom.timerStartBtn.textContent = '次のセットを開始';
+        dom.overdriveTriggerBtn.classList.add('hidden');
+        dom.phaseNode1.classList.add('is-done');
+        dom.phaseNode2.classList.add('is-done');
+        document.title = DEFAULT_DOC_TITLE;
+      } else {
+        // idle or max_run (Stopwatch count-up)
+        const sweepRatio = maxElapsedSec === 0 ? 0 : ((maxElapsedSec % 60) || 60) / 60;
+        dom.timerRingFg.style.strokeDashoffset = String(FOCUS_RING_CIRC * (1 - sweepRatio));
+        dom.timerClock.textContent = formatClock(maxElapsedSec);
+        dom.timerStatusText.textContent = isRunning ? 'PHASE 1 // MAX FOCUS' : 'PHASE 1 // MAX RUN';
+        dom.timerSubReadout.classList.add('hidden');
+        dom.timerStatusPill.textContent = isRunning ? 'MAX RUN' : (maxElapsedSec > 0 ? 'PAUSED' : 'STANDBY');
+        dom.timerStartBtn.textContent = isRunning
+          ? '一時停止'
+          : (maxElapsedSec > 0 ? '計測を再開' : '限界計測スタート');
+        dom.overdriveTriggerBtn.classList.toggle('hidden', maxElapsedSec === 0);
+        dom.phaseNode1.classList.add('active');
+        document.title = isRunning ? `[MAX ${formatClock(maxElapsedSec)}] RITSU OS` : DEFAULT_DOC_TITLE;
+      }
+    } else {
+      // Standard Countdown Timer
+      const ratio = timerDurationSec > 0 ? timerRemainingSec / timerDurationSec : 0;
+      dom.timerRingFg.style.strokeDashoffset = String(FOCUS_RING_CIRC * (1 - ratio));
+      dom.timerClock.textContent = formatClock(timerRemainingSec);
+      dom.timerSubReadout.classList.add('hidden');
+      dom.overdriveTriggerBtn.classList.add('hidden');
+      dom.timerStatusPill.textContent = isRunning ? 'LOCKED IN' : (timerRemainingSec === 0 ? 'COMPLETE' : 'STANDBY');
+      dom.timerStartBtn.textContent = isRunning
+        ? 'PAUSE'
+        : (timerRemainingSec < timerDurationSec && timerRemainingSec > 0 ? 'RESUME' : 'START SPRINT');
+      dom.timerStatusText.textContent = isRunning
+        ? 'LOCKED IN — NO EXCUSES'
+        : (timerRemainingSec === 0 ? 'SPRINT CLEARED' : 'NO DISTRACTIONS');
+      document.title = isRunning ? `[${formatClock(timerRemainingSec)}] RITSU OS` : DEFAULT_DOC_TITLE;
+    }
+
+    // Clear banner visibility
+    const showClear = focusPhase === 'cleared' && lastClearedResult;
+    dom.focusClearBanner.classList.toggle('hidden', !showClear);
+    if (showClear) {
+      dom.focusClearTitle.textContent = lastClearedResult.mode === 'max_plus'
+        ? '限界突破 達成！'
+        : 'スプリント完遂！';
+      dom.focusClearDetail.textContent = lastClearedResult.mode === 'max_plus'
+        ? `合計 ${formatDurationJa(lastClearedResult.totalSeconds)}（限界 ${formatClock(lastClearedResult.baseSeconds)} ＋ 追い込み ${formatClock(lastClearedResult.extraSeconds)}）`
+        : `${formatDurationJa(lastClearedResult.totalSeconds)} の集中をやり切りました。`;
+      const selectedMission = getSelectedFocusMission();
+      dom.focusCompleteMissionBtn.classList.toggle('hidden', !selectedMission || selectedMission.completed);
+    }
+
+    renderFocusLogCard();
     const curProg = E.getDayProgress(E.getSyncedDayRecord(state, selectedDateKey, todayKey).items);
     updateIslandStatus(curProg.isPerfect);
   }
@@ -3934,13 +4504,72 @@ body {
     }
   }
 
+  function resetFocusState() {
+    stopTimerInterval();
+    focusPhase = 'idle';
+    maxElapsedSec = 0;
+    extraRemainingSec = extraPushMinutes * 60;
+    timerRemainingSec = timerDurationSec;
+    lastClearedResult = null;
+    renderTimer();
+  }
+
+  function switchFocusMode(nextMode) {
+    if (nextMode === focusMode) return;
+    focusMode = nextMode === 'timer' ? 'timer' : 'max_plus';
+    resetFocusState();
+  }
+
   function setTimerMinutes(min) {
     stopTimerInterval();
+    focusPhase = 'idle';
+    lastClearedResult = null;
     timerDurationSec = min * 60;
     timerRemainingSec = timerDurationSec;
     dom.timerPresetBtns.forEach((btn) => {
       btn.classList.toggle('active', Number(btn.dataset.timerMin) === min);
     });
+    renderTimer();
+  }
+
+  function setExtraPushMinutes(min) {
+    extraPushMinutes = min;
+    if (focusPhase !== 'overdrive') {
+      extraRemainingSec = extraPushMinutes * 60;
+    }
+    renderTimer();
+  }
+
+  function startOverdrivePhase() {
+    if (focusMode !== 'max_plus' || maxElapsedSec <= 0) return;
+    stopTimerInterval();
+    focusPhase = 'overdrive';
+    extraRemainingSec = extraPushMinutes * 60;
+    lastClearedResult = null;
+    playOverdriveIgniteSound();
+    showToast(`限界 ${formatClock(maxElapsedSec)} 到達！ここからさらに +${extraPushMinutes}分 追い込め！`);
+
+    timerIntervalId = setInterval(() => {
+      extraRemainingSec = Math.max(0, extraRemainingSec - 1);
+      if (extraRemainingSec === 0) {
+        stopTimerInterval();
+        focusPhase = 'cleared';
+        const mission = getSelectedFocusMission();
+        const extraSec = extraPushMinutes * 60;
+        const entry = E.addFocusLog(state, todayKey, {
+          mode: 'max_plus',
+          missionTitle: mission ? mission.title : '',
+          baseSeconds: maxElapsedSec,
+          extraSeconds: extraSec,
+          totalSeconds: maxElapsedSec + extraSec,
+        }, todayKey);
+        saveState();
+        lastClearedResult = entry;
+        playPerfectFanfare();
+        showToast(`限界突破 達成！合計 ${formatDurationJa(entry.totalSeconds)}`);
+      }
+      renderTimer();
+    }, 1000);
     renderTimer();
   }
 
@@ -3950,11 +4579,71 @@ body {
       renderTimer();
       return;
     }
-    if (timerRemainingSec <= 0) timerRemainingSec = timerDurationSec;
+
+    if (focusMode === 'max_plus') {
+      if (focusPhase === 'cleared') {
+        maxElapsedSec = 0;
+        lastClearedResult = null;
+        focusPhase = 'max_run';
+      } else if (focusPhase === 'overdrive') {
+        // Resume overdrive countdown
+        if (extraRemainingSec <= 0) extraRemainingSec = extraPushMinutes * 60;
+        timerIntervalId = setInterval(() => {
+          extraRemainingSec = Math.max(0, extraRemainingSec - 1);
+          if (extraRemainingSec === 0) {
+            stopTimerInterval();
+            focusPhase = 'cleared';
+            const mission = getSelectedFocusMission();
+            const extraSec = extraPushMinutes * 60;
+            const entry = E.addFocusLog(state, todayKey, {
+              mode: 'max_plus',
+              missionTitle: mission ? mission.title : '',
+              baseSeconds: maxElapsedSec,
+              extraSeconds: extraSec,
+              totalSeconds: maxElapsedSec + extraSec,
+            }, todayKey);
+            saveState();
+            lastClearedResult = entry;
+            playPerfectFanfare();
+            showToast(`限界突破 達成！合計 ${formatDurationJa(entry.totalSeconds)}`);
+          }
+          renderTimer();
+        }, 1000);
+        renderTimer();
+        return;
+      } else {
+        focusPhase = 'max_run';
+      }
+
+      timerIntervalId = setInterval(() => {
+        maxElapsedSec += 1;
+        renderTimer();
+      }, 1000);
+      renderTimer();
+      return;
+    }
+
+    // Standard Timer Mode
+    if (timerRemainingSec <= 0 || focusPhase === 'cleared') {
+      timerRemainingSec = timerDurationSec;
+      lastClearedResult = null;
+    }
+    focusPhase = 'timer_run';
     timerIntervalId = setInterval(() => {
       timerRemainingSec = Math.max(0, timerRemainingSec - 1);
       if (timerRemainingSec === 0) {
         stopTimerInterval();
+        focusPhase = 'cleared';
+        const mission = getSelectedFocusMission();
+        const entry = E.addFocusLog(state, todayKey, {
+          mode: 'timer',
+          missionTitle: mission ? mission.title : '',
+          baseSeconds: timerDurationSec,
+          extraSeconds: 0,
+          totalSeconds: timerDurationSec,
+        }, todayKey);
+        saveState();
+        lastClearedResult = entry;
         playTimerDoneSound();
         showToast('集中スプリント完遂！やり抜いた規律をチェックしよう');
       }
@@ -4719,15 +5408,34 @@ body {
     dom.reflectionSaveStatus.classList.add('saved');
   });
 
-  // Focus Timer
-  dom.timerStartBtn.addEventListener('click', toggleTimer);
-  dom.timerResetBtn.addEventListener('click', () => {
-    stopTimerInterval();
-    timerRemainingSec = timerDurationSec;
-    renderTimer();
+  // Focus Engine Events
+  dom.focusModeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => switchFocusMode(btn.dataset.focusMode));
   });
+  dom.overdriveTriggerBtn.addEventListener('click', startOverdrivePhase);
+  dom.timerStartBtn.addEventListener('click', toggleTimer);
+  dom.timerResetBtn.addEventListener('click', resetFocusState);
   dom.timerPresetBtns.forEach((btn) => {
     btn.addEventListener('click', () => setTimerMinutes(Number(btn.dataset.timerMin) || 25));
+  });
+  dom.extraPresetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setExtraPushMinutes(Number(btn.dataset.extraMin) || 10));
+  });
+  dom.focusCompleteMissionBtn.addEventListener('click', () => {
+    const mission = getSelectedFocusMission();
+    if (!mission) return;
+    E.updateItemField(state, todayKey, mission.id, { completed: true }, todayKey);
+    saveState();
+    playCheckSound();
+    renderAll();
+    showToast(`「${mission.title}」を完了にしました！`);
+  });
+  dom.focusBreak10Btn.addEventListener('click', () => {
+    focusMode = 'timer';
+    setTimerMinutes(10);
+    dom.timerPresetBtns.forEach((btn) => btn.classList.remove('active'));
+    toggleTimer();
+    showToast('10分休憩タイマーを開始しました');
   });
 
   // Goals Tab & Sheet
