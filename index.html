@@ -7,6 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="RITSU" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>RITSU OS — GET IT RIGHT | 近未来・規律アプリ</title>
   <link rel="manifest" href="./manifest.json?v=goat" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=goat" />
@@ -3139,6 +3142,14 @@ body {
             </div>
 
             <div class="settings-box">
+              <h4>アプリバージョン・更新</h4>
+              <p>開き直し時に自動で最新版を確認します。現在バージョン：<strong class="num" id="app-version-label">20261231-180354</strong></p>
+              <div class="settings-row">
+                <button type="button" class="btn-prism-sm" id="check-update-btn">最新版へ更新・再読み込み</button>
+              </div>
+            </div>
+
+            <div class="settings-box">
               <h4>テンプレート・初期化</h4>
               <p>SGIR流のストイック規律テンプレートを追加、または全データを初期化します。</p>
               <div class="settings-row">
@@ -3945,6 +3956,7 @@ body {
 
   const HERO_RING_CIRC = 2 * Math.PI * 38;   // r = 38
   const FOCUS_RING_CIRC = 2 * Math.PI * 86;  // r = 86
+  const APP_BUILD_VERSION = '20261231-180354';
   const DEFAULT_DOC_TITLE = 'RITSU OS — GET IT RIGHT | 近未来・規律アプリ';
   const WEEKDAYS_SHORT = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -4128,6 +4140,8 @@ body {
     settingsModal: document.getElementById('settings-modal'),
     settingsModalClose: document.getElementById('settings-modal-close'),
     accentBtns: document.querySelectorAll('[data-accent-opt]'),
+    appVersionLabel: document.getElementById('app-version-label'),
+    checkUpdateBtn: document.getElementById('check-update-btn'),
     exportDataBtn: document.getElementById('export-data-btn'),
     importDataInput: document.getElementById('import-data-input'),
     settingsLoadSampleBtn: document.getElementById('settings-load-sample-btn'),
@@ -5639,12 +5653,108 @@ body {
     renderLogTab();
   });
 
+  // ---- iOS PWA Auto-Update & Cache Refresh ----
+  let isCheckingUpdate = false;
+  let swRegistration = null;
+
+  async function applyHardReload(targetVersion) {
+    try {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if (swRegistration && typeof swRegistration.update === 'function') {
+        await swRegistration.update().catch(() => {});
+      }
+    } catch {
+      // continue reload even if cache cleanup fails
+    }
+
+    const baseUrl = window.location.origin + window.location.pathname;
+    const tag = targetVersion || String(Date.now());
+    window.location.replace(`${baseUrl}?v=${encodeURIComponent(tag)}`);
+  }
+
+  async function checkForAppUpdate(manual) {
+    if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+      if (manual) showToast('ローカルファイル表示のため最新状態です');
+      return;
+    }
+    if (isCheckingUpdate) return;
+    isCheckingUpdate = true;
+
+    try {
+      const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('version fetch failed');
+      const data = await res.json();
+      const remoteVersion = data && typeof data.version === 'string' ? data.version.trim() : '';
+
+      if (remoteVersion && remoteVersion !== APP_BUILD_VERSION) {
+        const alreadyReloaded = sessionStorage.getItem('ritsu_reloaded_ver');
+        if (!manual && alreadyReloaded === remoteVersion) {
+          return;
+        }
+        // Do not interrupt an active focus timer automatically
+        if (!manual && timerIntervalId !== null) {
+          showToast('最新版があります（タイマー終了後に設定から更新できます）');
+          return;
+        }
+        sessionStorage.setItem('ritsu_reloaded_ver', remoteVersion);
+        showToast('最新版へアップデート中...');
+        await applyHardReload(remoteVersion);
+        return;
+      }
+
+      if (manual) {
+        showToast('最新版です（再読み込みします）', { duration: 1500 });
+        setTimeout(() => applyHardReload(remoteVersion || APP_BUILD_VERSION), 350);
+      }
+    } catch {
+      if (manual) {
+        applyHardReload(String(Date.now()));
+      }
+    } finally {
+      isCheckingUpdate = false;
+    }
+  }
+
+  function initAutoUpdateHooks() {
+    if (dom.appVersionLabel) {
+      dom.appVersionLabel.textContent = APP_BUILD_VERSION;
+    }
+
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+          .then((reg) => {
+            swRegistration = reg;
+            reg.update().catch(() => {});
+          })
+          .catch(() => {});
+      }
+
+      // Check shortly after startup
+      setTimeout(() => checkForAppUpdate(false), 600);
+
+      // Re-check every time the iPhone PWA is reopened or returns to foreground
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          checkForAppUpdate(false);
+        }
+      });
+      window.addEventListener('pageshow', (ev) => {
+        if (ev.persisted) checkForAppUpdate(false);
+      });
+    }
+  }
+
   // Settings Sheet
   dom.settingsOpenBtn.addEventListener('click', () => dom.settingsModal.classList.remove('hidden'));
   dom.settingsModalClose.addEventListener('click', () => dom.settingsModal.classList.add('hidden'));
   dom.settingsModal.addEventListener('click', (ev) => {
     if (ev.target === dom.settingsModal) dom.settingsModal.classList.add('hidden');
   });
+  dom.checkUpdateBtn.addEventListener('click', () => checkForAppUpdate(true));
 
   dom.exportDataBtn.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -5711,7 +5821,7 @@ body {
     }
   });
 
-  // Midnight rollover sync
+  // Midnight rollover sync + update check on focus
   window.addEventListener('focus', () => {
     const freshToday = E.toDateKey(new Date());
     if (freshToday !== todayKey) {
@@ -5720,6 +5830,7 @@ body {
       if (wasToday) selectDate(todayKey, false);
       else renderAll();
     }
+    checkForAppUpdate(false);
   });
 
   saveState();
@@ -5728,6 +5839,7 @@ body {
   const initialRec = E.getSyncedDayRecord(state, selectedDateKey, todayKey);
   lastWasPerfectForDate[selectedDateKey] = E.getDayProgress(initialRec.items).isPerfect;
   renderAll();
+  initAutoUpdateHooks();
 })();
 
   </script>
